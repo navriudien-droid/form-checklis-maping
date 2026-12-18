@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Drone arms -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:pathData="M34,34 L74,74 M74,34 L34,74" />
+    <!-- Rotor circles -->
+    <path
+        android:strokeColor="#5EEAD4"
+        android:strokeWidth="3.5"
+        android:fillColor="#00000000"
+        android:pathData="M34,25 A9,9 0 1,0 34,43 A9,9 0 1,0 34,25 Z" />
+    <path
+        android:strokeColor="#5EEAD4"
+        android:strokeWidth="3.5"
+        android:fillColor="#00000000"
+        android:pathData="M74,25 A9,9 0 1,0 74,43 A9,9 0 1,0 74,25 Z" />
+    <path
+        android:strokeColor="#5EEAD4"
+        android:strokeWidth="3.5"
+        android:fillColor="#00000000"
+        android:pathData="M34,65 A9,9 0 1,0 34,83 A9,9 0 1,0 34,65 Z" />
+    <path
+        android:strokeColor="#5EEAD4"
+        android:strokeWidth="3.5"
+        android:fillColor="#00000000"
+        android:pathData="M74,65 A9,9 0 1,0 74,83 A9,9 0 1,0 74,65 Z" />
+    <!-- Center hub -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,43 A11,11 0 1,0 54,65 A11,11 0 1,0 54,43 Z" />
+    <!-- Green check inside hub -->
+    <path
+        android:strokeColor="#15803D"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000"
+        android:pathData="M48,54 L52.5,58.5 L60.5,49.5" />
+</vector>

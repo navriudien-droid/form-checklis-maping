@@ -1,0 +1,4340 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0B3D91" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>FORM CHECKLIS MAPING</title>
+  <style>
+    :root {
+      --primary: #0B3D91;
+      --primary-dark: #072A66;
+      --primary-light: #1D63DC;
+      --primary-soft: #EBF2FF;
+      --teal: #0F766E;
+      --teal-soft: #CCFBF1;
+      --bg: #F1F5F9;
+      --surface: #FFFFFF;
+      --surface-alt: #F8FAFC;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --border: #CBD5E1;
+      --border-light: #E2E8F0;
+      --pass: #15803D;
+      --pass-bg: #DCFCE7;
+      --fail: #B91C1C;
+      --fail-bg: #FEE2E2;
+      --warn: #B45309;
+      --warn-bg: #FEF3C7;
+      --neutral: #475569;
+      --neutral-bg: #E2E8F0;
+      --radius: 14px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.05);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    body { padding-bottom: 92px; }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 10px 14px;
+      box-shadow: 0 2px 10px rgba(7, 42, 102, 0.25);
+    }
+    .topbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-icon {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.16);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 15px; font-weight: 800; margin: 0; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 11px; opacity: 0.88; display: flex; align-items: center; gap: 6px; margin-top: 2px; flex-wrap: wrap; }
+    .status-dot {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: rgba(255,255,255,0.16);
+      padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 700;
+    }
+    .dot-green { width: 7px; height: 7px; border-radius: 50%; background: #4ADE80; display: inline-block; }
+    .topbar-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .top-btn {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #fff;
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .top-btn:active { background: rgba(255,255,255,0.28); }
+    .top-btn.accent { background: #16A34A; border-color: #16A34A; }
+
+    /* Navigation Tabs */
+    .nav-wrap {
+      position: sticky;
+      top: 56px;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .nav-tabs {
+      max-width: 860px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 8px;
+      gap: 6px;
+    }
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 4px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.15s ease;
+    }
+    .nav-tab .tab-pill {
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--neutral-bg);
+      color: var(--neutral);
+      font-weight: 800;
+    }
+    .nav-tab.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .nav-tab.active .tab-pill {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 14px 12px;
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; animation: fadeIn 0.18s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Section Header Banner */
+    .section-banner {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .section-banner.teal { background: linear-gradient(135deg, #0F766E, #0D9488); }
+    .section-banner.dark { background: linear-gradient(135deg, #1E293B, #334155); }
+    .section-banner h2 { margin: 0 0 4px 0; font-size: 17px; font-weight: 800; }
+    .section-banner p { margin: 0; font-size: 12.5px; opacity: 0.92; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .card-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    /* Form Layout & Inputs */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 600px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .field { margin-bottom: 10px; }
+    .field:last-child { margin-bottom: 0; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .req { color: var(--fail); }
+    .opt { color: var(--text-muted); font-weight: 500; font-size: 11px; }
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    input[type="time"],
+    input[type="datetime-local"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(29, 99, 220, 0.14);
+    }
+    textarea { resize: vertical; min-height: 70px; }
+
+    /* Quick chips */
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip:active, .chip.active {
+      background: var(--primary-soft);
+      border-color: var(--primary-light);
+      color: var(--primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 42px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.08s, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-pass { background: var(--pass); color: #fff; }
+    .btn-danger { background: var(--fail); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border-color: var(--primary); }
+    .btn-soft { background: var(--primary-soft); color: var(--primary); }
+    .btn-muted { background: var(--neutral-bg); color: var(--text); }
+    .btn-sm { min-height: 34px; padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-block { width: 100%; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .badge-pass { background: var(--pass-bg); color: var(--pass); }
+    .badge-fail { background: var(--fail-bg); color: var(--fail); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); }
+    .badge-info { background: var(--primary-soft); color: var(--primary); }
+    .badge-teal { background: var(--teal-soft); color: var(--teal); }
+    .badge-neutral { background: var(--neutral-bg); color: var(--neutral); }
+
+    /* GPS Box */
+    .gps-box {
+      background: #F0FDFA;
+      border: 1.5px solid #99F6E4;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .gps-status-line {
+      font-size: 12px;
+      color: var(--teal);
+      font-weight: 700;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .coord-readout {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+      background: #fff;
+      border: 1px solid #CCFBF1;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12px;
+    }
+    @media (max-width: 520px) { .coord-readout { grid-template-columns: 1fr; } }
+    .coord-item span { display: block; font-size: 10.5px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; }
+    .coord-item strong { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; color: var(--text); }
+
+    /* Waypoints Table / List */
+    .wp-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .wp-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .wp-meta { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Offline Mini Map Plot */
+    .minimap-wrap {
+      margin-top: 12px;
+      background: #0F172A;
+      border-radius: 12px;
+      padding: 10px;
+      color: #E2E8F0;
+    }
+    .minimap-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11.5px; font-weight: 700; margin-bottom: 6px;
+    }
+    .minimap-svg {
+      width: 100%;
+      height: 190px;
+      background: radial-gradient(circle at center, #1E293B 0%, #0F172A 100%);
+      border-radius: 8px;
+      border: 1px solid #334155;
+      display: block;
+    }
+
+    /* Alert / Readiness Box */
+    .alert-box {
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      border: 1.5px solid transparent;
+    }
+    .alert-pass { background: var(--pass-bg); border-color: #86EFAC; color: #14532D; }
+    .alert-fail { background: var(--fail-bg); border-color: #FCA5A5; color: #7F1D1D; }
+    .alert-warn { background: var(--warn-bg); border-color: #FCD34D; color: #78350F; }
+    .alert-info { background: var(--primary-soft); border-color: #BFDBFE; color: #1E3A8A; }
+    .alert-title { font-weight: 800; font-size: 13.5px; margin-bottom: 2px; }
+    .alert-desc { font-size: 12px; }
+
+    /* Checklist Item Card */
+    .chk-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border-light);
+      border-left: 5px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s;
+    }
+    .chk-card.st-pass { border-left-color: var(--pass); }
+    .chk-card.st-fail { border-left-color: var(--fail); background: #FFFDFD; }
+    .chk-card.st-na { border-left-color: var(--neutral); }
+    .chk-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .chk-title { font-weight: 800; font-size: 14px; color: var(--text); margin: 0; }
+    .chk-desc { font-size: 12px; color: var(--text-muted); margin: 4px 0 10px 0; }
+    .chk-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 8px; }
+    .chk-btn {
+      min-height: 38px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 4px;
+    }
+    .chk-btn.active-pass { background: var(--pass); border-color: var(--pass); color: #fff; }
+    .chk-btn.active-fail { background: var(--fail); border-color: var(--fail); color: #fff; }
+    .chk-btn.active-na { background: var(--neutral); border-color: var(--neutral); color: #fff; }
+    .chk-note {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      font-size: 12.5px;
+      background: var(--surface-alt);
+    }
+    .chk-note:focus { background: #fff; border-color: var(--primary-light); outline: none; }
+
+    /* Realtime Photo Module */
+    .photo-box {
+      margin-top: 10px;
+      padding: 11px;
+      background: #F8FAFC;
+      border: 1.5px dashed #94A3B8;
+      border-radius: 11px;
+    }
+    .photo-box-head {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 8px;
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .photo-thumb {
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .photo-thumb img {
+      width: 100%;
+      height: 115px;
+      object-fit: cover;
+      cursor: pointer;
+      display: block;
+      background: #0F172A;
+    }
+    .photo-thumb-info { padding: 6px 7px; font-size: 11px; }
+    .photo-thumb-cap {
+      width: 100%;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 4px 6px;
+      font-size: 11px;
+      margin-bottom: 4px;
+    }
+    .photo-thumb-meta { font-size: 10px; color: var(--text-muted); margin-bottom: 5px; line-height: 1.3; }
+    .photo-del-btn {
+      width: 100%;
+      border: none;
+      background: var(--fail-bg);
+      color: var(--fail);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* Battery Visualizer */
+    .batt-bar-wrap {
+      margin-top: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .batt-track {
+      height: 12px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 6px 0;
+    }
+    .batt-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Signature Pad */
+    .sig-pad-wrap {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      overflow: hidden;
+    }
+    .sig-canvas {
+      width: 100%;
+      height: 155px;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+      background: repeating-linear-gradient(0deg, transparent, transparent 27px, #F1F5F9 28px);
+    }
+    .sig-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 10px;
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border-light);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* History List */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 560px) { .metrics-grid { grid-template-columns: repeat(2, 1fr); } }
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .metric-val { font-size: 20px; font-weight: 800; color: var(--primary); }
+    .metric-lbl { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+
+    .log-item {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
+    .log-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .log-title { font-weight: 800; font-size: 14.5px; color: var(--text); }
+    .log-sub { font-size: 12px; color: var(--text-muted); }
+
+    /* Bottom Action Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 55;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border-light);
+      padding: 10px 12px;
+      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.08);
+    }
+    .bottom-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Camera Live Modal & Lightbox Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal.open { display: flex; }
+    .modal-card {
+      background: #0F172A;
+      color: #fff;
+      width: 100%;
+      max-width: 560px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #334155;
+      max-height: 94vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-card.light {
+      background: #FFFFFF;
+      color: var(--text);
+      border-color: var(--border-light);
+    }
+    .modal-card.light .modal-head {
+      background: linear-gradient(135deg, #0F766E, #0D9488);
+      color: #fff;
+      border-bottom: none;
+    }
+    .modal-card.light .modal-foot {
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border-light);
+    }
+    .gps-perm-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--teal-soft);
+      color: var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px auto;
+    }
+    .gps-help-box {
+      background: #FFFBEB;
+      border: 1.5px solid #FCD34D;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #78350F;
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+    .gps-help-box.err {
+      background: var(--fail-bg);
+      border-color: #FCA5A5;
+      color: #7F1D1D;
+    }
+    .gps-help-box ol { margin: 6px 0 0 0; padding-left: 18px; }
+    .gps-help-box li { margin-bottom: 4px; }
+    .gps-paste-box {
+      margin-top: 12px;
+      padding: 11px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+    }
+
+    .modal-head {
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1E293B;
+      font-weight: 700;
+    }
+    .cam-stage {
+      position: relative;
+      background: #000;
+      width: 100%;
+      aspect-ratio: 4/3;
+      max-height: 55vh;
+      overflow: hidden;
+    }
+    .cam-stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .cam-hud {
+      position: absolute;
+      left: 8px; right: 8px; bottom: 8px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #F8FAFC;
+      padding: 6px 9px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      line-height: 1.35;
+      pointer-events: none;
+    }
+    .modal-body { padding: 12px 14px; overflow-y: auto; }
+    .modal-foot {
+      padding: 12px 14px;
+      border-top: 1px solid #1E293B;
+      display: flex;
+      gap: 8px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-14px);
+      background: #0F172A;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 120;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Print Report Area (hidden on screen, shown on print) */
+    #printReport { display: none; }
+
+    @media print {
+      body { background: #fff !important; color: #000 !important; padding: 0 !important; font-size: 11.5px; }
+      .topbar, .nav-wrap, .container, .bottom-bar, .modal, .toast { display: none !important; }
+      #printReport { display: block !important; padding: 0; }
+      .pr-header {
+        border-bottom: 2.5px solid #0B3D91;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+      .pr-title { font-size: 18px; font-weight: 800; color: #0B3D91; margin: 0; }
+      .pr-sub { font-size: 11px; color: #475569; margin-top: 2px; }
+      .pr-sec {
+        font-size: 13px; font-weight: 800; color: #0B3D91;
+        background: #EBF2FF; padding: 5px 9px; border-left: 4px solid #0B3D91;
+        margin: 12px 0 6px 0;
+        page-break-after: avoid;
+      }
+      .pr-table { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+      .pr-table th, .pr-table td {
+        border: 1px solid #CBD5E1;
+        padding: 5px 7px;
+        text-align: left;
+        vertical-align: top;
+      }
+      .pr-table th { background: #F1F5F9; font-weight: 700; width: 24%; }
+      .pr-chk-table th { width: auto; }
+      .pr-badge {
+        display: inline-block; padding: 2px 7px; border-radius: 4px; font-weight: 800; font-size: 10px;
+      }
+      .pr-ok { background: #DCFCE7; color: #15803D; }
+      .pr-fail { background: #FEE2E2; color: #B91C1C; }
+      .pr-na { background: #E2E8F0; color: #475569; }
+      .pr-pending { background: #FEF3C7; color: #B45309; }
+      .pr-photos {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-top: 6px;
+      }
+      .pr-photo-card {
+        border: 1px solid #CBD5E1;
+        border-radius: 6px;
+        padding: 5px;
+        page-break-inside: avoid;
+      }
+      .pr-photo-card img { width: 100%; height: 175px; object-fit: cover; display: block; border-radius: 4px; }
+      .pr-photo-cap { font-size: 10.5px; margin-top: 4px; color: #1E293B; }
+      .pr-sigs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-top: 14px;
+        page-break-inside: avoid;
+      }
+      .pr-sig-box {
+        border: 1px solid #CBD5E1;
+        border-radius: 6px;
+        padding: 8px;
+        text-align: center;
+      }
+      .pr-sig-box img { max-height: 75px; max-width: 100%; display: block; margin: 4px auto; }
+      .pr-map-box { border: 1px solid #CBD5E1; border-radius: 6px; padding: 6px; background: #0F172A; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="2.5"></circle>
+            <path d="M5 5l4.5 4.5M19 5l-4.5 4.5M5 19l4.5-4.5M19 19l-4.5-4.5"></path>
+            <circle cx="5" cy="5" r="2.5"></circle>
+            <circle cx="19" cy="5" r="2.5"></circle>
+            <circle cx="5" cy="19" r="2.5"></circle>
+            <circle cx="19" cy="19" r="2.5"></circle>
+          </svg>
+        </div>
+        <div style="min-width:0;">
+          <h1 class="brand-title">FORM CHECKLIS MAPING</h1>
+          <div class="brand-sub">
+            <span class="status-dot"><span class="dot-green"></span> Android App Offline v2.3</span>
+            <span id="draftStatus">Draft otomatis aktif</span>
+          </div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="top-btn" type="button" onclick="newFormConfirm()" title="Buat Form Baru">+ Baru</button>
+        <button class="top-btn accent" type="button" onclick="saveReport()" title="Simpan Laporan ke Riwayat">Simpan</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVIGATION TABS -->
+  <nav class="nav-wrap" aria-label="Tahap Pemeriksaan">
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-tab="tab-info" onclick="switchTab('tab-info')">
+        <span>1. Info &amp; GPS</span>
+        <span class="tab-pill" id="pill-info">0%</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-pre" onclick="switchTab('tab-pre')">
+        <span>2. Pre-Flight</span>
+        <span class="tab-pill" id="pill-pre">0/9</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-post" onclick="switchTab('tab-post')">
+        <span>3. Post-Flight</span>
+        <span class="tab-pill" id="pill-post">0/6</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-history" onclick="switchTab('tab-history')">
+        <span>4. Riwayat</span>
+        <span class="tab-pill" id="pill-history">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+
+    <!-- ==================== TAB 1: INFO DRONE & GPS ==================== -->
+    <section id="tab-info" class="tab-pane active">
+      <div class="section-banner">
+        <h2>Info Drone, Misi Pemetaan &amp; GPS</h2>
+        <p>Lengkapi identitas pilot, titik koordinat lokasi misi, spesifikasi perangkat, serta kondisi cuaca di lapangan.</p>
+      </div>
+
+      <!-- Informasi Pilot dan Misi -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Informasi Pilot &amp; Misi
+          </h3>
+          <span class="badge badge-info" id="reportCodeBadge">MAP-DRAFT</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="pilotName">Nama Pilot (PIC) <span class="req">*</span></label>
+            <input type="text" id="pilotName" placeholder="Contoh: Budi Santoso" oninput="onFormChange()" />
+          </div>
+          <div class="field">
+            <label for="observerName">Observer / Co-Pilot <span class="opt">(opsional)</span></label>
+            <input type="text" id="observerName" placeholder="Nama pengamat visual / asisten" oninput="onFormChange()" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="missionName">Nama Misi <span class="req">*</span></label>
+            <input type="text" id="missionName" placeholder="Contoh: Pemetaan Blok A - Tahap 1" oninput="onFormChange()" />
+          </div>
+          <div class="field">
+            <label for="missionType">Jenis Misi <span class="req">*</span></label>
+            <select id="missionType" onchange="onFormChange()">
+              <option value="Fotogrametri / Orthomosaic">Fotogrametri / Orthomosaic</option>
+              <option value="Pemetaan Topografi (DEM/DSM)">Pemetaan Topografi (DEM/DSM)</option>
+              <option value="Survey RTK / PPK">Survey RTK / PPK</option>
+              <option value="Pemetaan LiDAR">Pemetaan LiDAR</option>
+              <option value="Pemetaan Multispektral / Perkebunan">Pemetaan Multispektral / Perkebunan</option>
+              <option value="Pemetaan Koridor / Jalan / Sungai">Pemetaan Koridor / Jalan / Sungai</option>
+              <option value="Pemetaan Pertambangan / Volume Stockpile">Pemetaan Pertambangan / Volume Stockpile</option>
+              <option value="Inspeksi & Pemodelan 3D">Inspeksi &amp; Pemodelan 3D</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="missionDate">Tanggal Misi</label>
+            <input type="date" id="missionDate" oninput="onFormChange()" />
+          </div>
+          <div class="field">
+            <label for="pilotCert">No. Sertifikat / Lisensi <span class="opt">(opsional)</span></label>
+            <input type="text" id="pilotCert" placeholder="Contoh: RPC-APDI / DKPPU" oninput="onFormChange()" />
+          </div>
+          <div class="field">
+            <label for="projectClient">Instansi / Proyek <span class="opt">(opsional)</span></label>
+            <input type="text" id="projectClient" placeholder="Nama proyek / klien" oninput="onFormChange()" />
+          </div>
+        </div>
+
+        <!-- Tambahan Parameter Misi Pemetaan -->
+        <details style="margin-top:10px; background:var(--surface-alt); border:1px solid var(--border-light); border-radius:10px; padding:10px;">
+          <summary style="font-weight:700; font-size:12.5px; color:var(--primary); cursor:pointer;">+ Parameter Rencana Pemetaan (AGL, GSD, Overlap, Luas Area Ã¢â‚¬â€ Opsional)</summary>
+          <div class="grid-2" style="margin-top:10px;">
+            <div class="field">
+              <label for="planAltitude">Ketinggian Terbang (AGL, meter)</label>
+              <input type="number" id="planAltitude" placeholder="Contoh: 100" min="0" oninput="onFormChange()" />
+            </div>
+            <div class="field">
+              <label for="planGsd">Target GSD (cm/px)</label>
+              <input type="number" step="0.1" id="planGsd" placeholder="Contoh: 2.5" min="0" oninput="onFormChange()" />
+            </div>
+            <div class="field">
+              <label for="planOverlap">Front / Side Overlap (%)</label>
+              <input type="text" id="planOverlap" placeholder="Contoh: 80% / 70%" oninput="onFormChange()" />
+            </div>
+            <div class="field">
+              <label for="planArea">Target Luas Area (Ha)</label>
+              <input type="number" step="0.1" id="planArea" placeholder="Contoh: 45.5" min="0" oninput="onFormChange()" />
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Lokasi & Koordinat GPS -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title" style="color:var(--teal);">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Lokasi &amp; Titik Koordinat Pemetaan (GPS)
+          </h3>
+          <span class="badge badge-teal" id="gpsAccuracyBadge">GPS Belum Diambil</span>
+        </div>
+
+        <div class="field">
+          <label for="locationName">Nama Lokasi / Area Terbang <span class="req">*</span></label>
+          <input type="text" id="locationName" placeholder="Contoh: Desa Sukamaju, Blok Timur, Kec. Cisarua" oninput="onFormChange()" />
+        </div>
+
+        <div class="gps-box">
+          <div style="font-weight:800; font-size:13px; color:var(--teal); margin-bottom:8px;">Titik Utama: Home Point / Lokasi Take-Off</div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-teal" id="btnGetGps" onclick="capturePrimaryGps(false)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+              Ambil Koordinat GPS Sekarang
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnTrackGps" onclick="toggleGpsTracking()" style="border-color:var(--teal); color:var(--teal);">
+              Kunci Akurasi Tinggi (Live)
+            </button>
+            <button type="button" class="btn btn-soft btn-sm" onclick="openGpsPermissionModal('primary')" style="background:#CCFBF1; color:#0F766E;">
+              Izinkan Lokasi / Bantuan GPS
+            </button>
+          </div>
+          <div class="gps-status-line" id="gpsStatusMsg">
+            <span>Tekan tombol di atas untuk mengambil koordinat satelit GPS (berfungsi offline via chip GPS HP).</span>
+          </div>
+
+          <div class="grid-3" style="margin-top:10px;">
+            <div class="field">
+              <label for="lat">Latitude (WGS84)</label>
+              <input type="text" id="lat" placeholder="-6.200000" oninput="onCoordInputChange()" />
+            </div>
+            <div class="field">
+              <label for="lon">Longitude (WGS84)</label>
+              <input type="text" id="lon" placeholder="106.816666" oninput="onCoordInputChange()" />
+            </div>
+            <div class="field">
+              <label for="alt">Elevasi / Altitude (m)</label>
+              <input type="text" id="alt" placeholder="Contoh: 124.5" oninput="onFormChange()" />
+            </div>
+          </div>
+
+          <div class="coord-readout" id="coordConversions">
+            <div class="coord-item">
+              <span>Format DMS (Derajat Menit Detik)</span>
+              <strong id="dmsText">-</strong>
+            </div>
+            <div class="coord-item">
+              <span>Format UTM (Survey / GIS)</span>
+              <strong id="utmText">-</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Titik Koordinat Misi Tambahan (GCP, Base RTK, Boundary AOI) -->
+        <div style="margin-top:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <div>
+              <strong style="font-size:13px; color:var(--text);">Titik Koordinat Misi Tambahan</strong>
+              <div style="font-size:11.5px; color:var(--text-muted);">Simpan titik GCP, Base Station RTK, batas area (AOI), atau titik bahaya/obstacle di lapangan.</div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-soft btn-sm" onclick="exportWaypointsCSV()">CSV</button>
+              <button type="button" class="btn btn-soft btn-sm" onclick="exportWaypointsKML()">KML</button>
+            </div>
+          </div>
+
+          <div class="grid-3" style="background:var(--surface-alt); border:1px solid var(--border-light); border-radius:10px; padding:10px; margin-bottom:8px;">
+            <div class="field">
+              <label for="wpType">Jenis Titik</label>
+              <select id="wpType">
+                <option value="GCP">GCP (Ground Control Point)</option>
+                <option value="Base RTK">Base Station / RTK</option>
+                <option value="Boundary AOI">Batas Area (Boundary AOI)</option>
+                <option value="Check Point">ICP / Check Point</option>
+                <option value="Landing Point">Titik Mendarat Alternatif</option>
+                <option value="Obstacle">Halangan / Obstacle</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="wpLabel">Label Titik</label>
+              <input type="text" id="wpLabel" placeholder="Contoh: GCP-01 / Sudut Utara" />
+            </div>
+            <div class="field" style="display:flex; align-items:flex-end; gap:6px;">
+              <button type="button" class="btn btn-teal btn-sm" style="flex:1;" onclick="addWaypointFromGps()">+ Ambil GPS Titik Ini</button>
+              <button type="button" class="btn btn-muted btn-sm" onclick="addWaypointManual()" title="Tambah titik dengan input manual">Manual</button>
+            </div>
+          </div>
+
+          <div class="wp-list" id="wpList"></div>
+
+          <!-- Offline Mini-Map Spatial Plot -->
+          <div class="minimap-wrap" id="minimapWrap" style="display:none;">
+            <div class="minimap-head">
+              <span>Plot Sketsa Koordinat Misi (Offline)</span>
+              <span id="minimapScale" style="color:#5EEAD4;">Skala otomatis</span>
+            </div>
+            <svg id="minimapSvg" class="minimap-svg" viewBox="0 0 500 200" preserveAspectRatio="xMidYMid meet"></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Perangkat Drone & Baterai -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2"/><path d="M6 11v2M10 11v2M14 11v2"/></svg>
+            Perangkat Drone &amp; Baterai
+          </h3>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="droneModel">Model / Tipe Drone <span class="req">*</span></label>
+            <input type="text" id="droneModel" placeholder="Contoh: DJI Mavic 3 Enterprise RTK" oninput="onFormChange()" />
+            <div class="chip-row">
+              <button type="button" class="chip" onclick="setVal('droneModel','DJI Mavic 3 Enterprise RTK')">Mavic 3E RTK</button>
+              <button type="button" class="chip" onclick="setVal('droneModel','DJI Matrice 350 RTK')">Matrice 350 RTK</button>
+              <button type="button" class="chip" onclick="setVal('droneModel','DJI Phantom 4 RTK')">Phantom 4 RTK</button>
+              <button type="button" class="chip" onclick="setVal('droneModel','DJI Matrice 300 RTK')">Matrice 300 RTK</button>
+              <button type="button" class="chip" onclick="setVal('droneModel','DJI Air 3 / Mavic 3 Pro')">Mavic 3 Pro</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="droneSerial">Serial Number / ID Drone <span class="req">*</span></label>
+            <input type="text" id="droneSerial" placeholder="Contoh: 1581F5FJD234500A" oninput="onFormChange()" />
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="batteryId">ID Baterai <span class="req">*</span></label>
+            <input type="text" id="batteryId" placeholder="Contoh: BAT-M3E-02" oninput="onFormChange()" />
+          </div>
+          <div class="field">
+            <label for="batteryStart">Baterai Awal (%) <span class="req">*</span></label>
+            <input type="number" id="batteryStart" min="0" max="100" placeholder="Contoh: 98" oninput="onFormChange(); updateBatterySummary();" />
+          </div>
+          <div class="field">
+            <label for="rcBatteryStart">Baterai Remote Awal (%) <span class="opt">(opsional)</span></label>
+            <input type="number" id="rcBatteryStart" min="0" max="100" placeholder="Contoh: 95" oninput="onFormChange()" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="payloadSensor">Sensor / Payload <span class="opt">(opsional)</span></label>
+            <input type="text" id="payloadSensor" placeholder="Contoh: RGB 20MP Mechanical Shutter / Zenmuse P1 / L2" oninput="onFormChange()" />
+          </div>
+          <div class="field">
+            <label for="rtkMode">Mode Penentuan Posisi <span class="opt">(opsional)</span></label>
+            <select id="rtkMode" onchange="onFormChange()">
+              <option value="RTK Fixed (Base / NTRIP)">RTK Fixed (Base / NTRIP)</option>
+              <option value="PPK (Post-Processed Kinematic)">PPK (Post-Processed Kinematic)</option>
+              <option value="GNSS Standar + GCP">GNSS Standar + GCP</option>
+              <option value="GNSS Standar (Tanpa GCP)">GNSS Standar (Tanpa GCP)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kondisi Cuaca & Lingkungan -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            Kondisi Cuaca &amp; Lingkungan
+          </h3>
+          <span class="badge badge-neutral" id="weatherRiskBadge">Menunggu Data</span>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="weatherCondition">Kondisi Cuaca <span class="req">*</span></label>
+            <select id="weatherCondition" onchange="onFormChange(); updateWeatherBadge();">
+              <option value="Cerah">Cerah</option>
+              <option value="Cerah Berawan">Cerah Berawan</option>
+              <option value="Berawan / Mendung">Berawan / Mendung</option>
+              <option value="Berkabut / Haze">Berkabut / Haze</option>
+              <option value="Gerimis (Waspada)">Gerimis (Waspada)</option>
+              <option value="Hujan / Badai (TIDAK AMAN)">Hujan / Badai (TIDAK AMAN)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="terrainCondition">Kondisi Medan / Terrain <span class="req">*</span></label>
+            <select id="terrainCondition" onchange="onFormChange()">
+              <option value="Datar / Terbuka">Datar / Terbuka</option>
+              <option value="Perbukitan / Berkontur">Perbukitan / Berkontur</option>
+              <option value="Berhutan / Kanopi Rapat">Berhutan / Kanopi Rapat</option>
+              <option value="Perkebunan / Pertanian">Perkebunan / Pertanian</option>
+              <option value="Pertambangan / Quarry">Pertambangan / Quarry</option>
+              <option value="Pemukiman / Perkotaan">Pemukiman / Perkotaan</option>
+              <option value="Pesisir / Perairan / Rawa">Pesisir / Perairan / Rawa</option>
+              <option value="Pegunungan / Lereng Curam">Pegunungan / Lereng Curam</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="windSpeed">Kecepatan Angin (m/s) <span class="req">*</span></label>
+            <input type="number" step="0.1" min="0" id="windSpeed" placeholder="Contoh: 3.5" oninput="onFormChange(); updateWeatherBadge();" />
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="temperature">Suhu Udara (Ã‚Â°C) <span class="opt">(opsional)</span></label>
+            <input type="number" step="0.5" id="temperature" placeholder="Contoh: 29" oninput="onFormChange()" />
+          </div>
+          <div class="field">
+            <label for="visibility">Jarak Pandang / Visibilitas <span class="opt">(opsional)</span></label>
+            <select id="visibility" onchange="onFormChange()">
+              <option value="Baik (> 5 km)">Baik (&gt; 5 km)</option>
+              <option value="Sedang (2 - 5 km)">Sedang (2 - 5 km)</option>
+              <option value="Terbatas (< 2 km)">Terbatas (&lt; 2 km)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="obstacles">Halangan / Obstacle Utama <span class="opt">(opsional)</span></label>
+            <input type="text" id="obstacles" placeholder="Contoh: SUTET, Menara BTS, Pohon 30m" oninput="onFormChange()" />
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row" style="justify-content:flex-end;">
+        <button type="button" class="btn btn-primary" onclick="switchTab('tab-pre')">Lanjut ke Pre-Flight &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: PRE-FLIGHT ==================== -->
+    <section id="tab-pre" class="tab-pane">
+      <div class="section-banner">
+        <h2>Pre-Flight: Pemeriksaan Sebelum Terbang</h2>
+        <p>Pastikan seluruh item kritis lulus sebelum lepas landas dan ambil dokumentasi foto fisik drone secara real-time.</p>
+      </div>
+
+      <!-- Readiness Evaluation Banner -->
+      <div id="preReadinessBanner" class="alert-box alert-warn">
+        <div>
+          <div class="alert-title" id="preReadinessTitle">Pemeriksaan Pre-Flight Belum Lengkap</div>
+          <div class="alert-desc" id="preReadinessDesc">Periksa semua item kritis dan ambil foto real-time fisik drone sebelum terbang.</div>
+        </div>
+      </div>
+
+      <!-- Menu Laporan Panjang Lintasan (Pre-Flight) -->
+      <div class="card" style="border-left:4px solid var(--primary);">
+        <div class="card-header">
+          <h3 class="card-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Laporan Panjang Lintasan (Pre-Flight)
+          </h3>
+          <button type="button" class="btn btn-soft btn-sm" onclick="calcTrackLengthFromGps()" title="Hitung jarak otomatis dari urutan titik GPS di Tab Info">Hitung dari Titik GPS</button>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="trackLength">Panjang Lintasan Rencana <span class="req">*</span></label>
+            <input type="number" step="0.01" min="0" id="trackLength" placeholder="Contoh: 3500 atau 3.5" oninput="updateTrackSummary(); onFormChange();" />
+          </div>
+          <div class="field">
+            <label for="trackUnit">Satuan Lintasan</label>
+            <select id="trackUnit" onchange="updateTrackSummary(); onFormChange();">
+              <option value="m">Meter (m)</option>
+              <option value="km">Kilometer (km)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="trackLines">Jumlah Jalur / Line <span class="opt">(opsional)</span></label>
+            <input type="number" min="0" id="trackLines" placeholder="Contoh: 12 jalur" oninput="onFormChange()" />
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="trackSpeed">Kecepatan Terbang (m/s) <span class="opt">(opsional)</span></label>
+            <input type="number" step="0.5" min="0" id="trackSpeed" placeholder="Contoh: 8" oninput="updateTrackSummary(true); onFormChange();" />
+          </div>
+          <div class="field">
+            <label for="trackEstDuration">Estimasi Waktu Lintasan (mnt)</label>
+            <input type="number" step="0.1" min="0" id="trackEstDuration" placeholder="Otomatis / manual" oninput="updateTrackSummary(false); onFormChange();" />
+          </div>
+          <div class="field">
+            <label for="trackBatteries">Estimasi Kebutuhan Baterai</label>
+            <input type="number" min="1" id="trackBatteries" placeholder="Contoh: 1" oninput="onFormChange()" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="trackNotes">Catatan Rencana Lintasan / Segmen <span class="opt">(opsional)</span></label>
+          <input type="text" id="trackNotes" placeholder="Contoh: Koridor jalan Utara-Selatan, 1 titik ganti baterai di tengah lintasan" oninput="onFormChange()" />
+        </div>
+
+        <div class="batt-bar-wrap" id="trackSummaryBox" style="background:#EFF6FF; border-color:#BFDBFE;">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; font-size:12px; font-weight:800; color:var(--primary);">
+            <span id="trackTotalDisplay">Total Panjang Lintasan: -</span>
+            <span id="trackEstDisplay" style="color:var(--teal);">Estimasi Durasi: -</span>
+          </div>
+          <div id="trackHintDisplay" style="font-size:11.5px; color:var(--text-muted); margin-top:4px;">Masukkan panjang lintasan dari aplikasi mapping (DJI Pilot / Mission Planner) atau klik "Hitung dari Titik GPS".</div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="btn-row" style="margin-bottom:12px; justify-content:space-between; align-items:center;">
+        <span style="font-size:12px; color:var(--text-muted); font-weight:700;" id="preProgressText">0 dari 9 item diperiksa</span>
+        <button type="button" class="btn btn-soft btn-sm" onclick="markAllPhase('pre','PASS')">Tandai Semua Lulus</button>
+      </div>
+
+      <!-- Pre-Flight Checklist Container -->
+      <div id="preChecklistContainer"></div>
+
+      <div class="btn-row" style="justify-content:space-between; margin-top:14px;">
+        <button type="button" class="btn btn-muted" onclick="switchTab('tab-info')">&larr; Info &amp; GPS</button>
+        <button type="button" class="btn btn-teal" onclick="switchTab('tab-post')">Lanjut ke Post-Flight &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: POST-FLIGHT ==================== -->
+    <section id="tab-post" class="tab-pane">
+      <div class="section-banner teal">
+        <h2>Post-Flight: Pemeriksaan Setelah Terbang</h2>
+        <p>Periksa kondisi fisik drone, catat persentase baterai akhir, verifikasi data misi pemetaan, dan lengkapi catatan insiden.</p>
+      </div>
+
+      <!-- Ringkasan Data Penerbangan & Baterai Akhir -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title" style="color:var(--teal);">Ringkasan Penerbangan &amp; Baterai Pasca Terbang</h3>
+          <button type="button" class="btn btn-soft btn-sm" onclick="stampLandingNow()">Catat Jam Mendarat</button>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="takeoffTime">Waktu Take-Off</label>
+            <input type="time" id="takeoffTime" oninput="calcDuration(); onFormChange();" />
+          </div>
+          <div class="field">
+            <label for="landingTime">Waktu Landing</label>
+            <input type="time" id="landingTime" oninput="calcDuration(); onFormChange();" />
+          </div>
+          <div class="field">
+            <label for="flightDuration">Durasi Terbang (menit)</label>
+            <input type="number" id="flightDuration" min="0" placeholder="Otomatis / manual" oninput="onFormChange()" />
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="batteryEnd">Baterai Drone Akhir (%) <span class="req">*</span></label>
+            <input type="number" id="batteryEnd" min="0" max="100" placeholder="Contoh: 32" oninput="updateBatterySummary(); onFormChange();" />
+          </div>
+          <div class="field">
+            <label for="rcBatteryEnd">Baterai Remote Akhir (%) <span class="opt">(opsional)</span></label>
+            <input type="number" id="rcBatteryEnd" min="0" max="100" placeholder="Contoh: 78" oninput="onFormChange()" />
+          </div>
+          <div class="field">
+            <label for="photosCaptured">Jumlah Foto / Data Misi <span class="opt">(opsional)</span></label>
+            <input type="number" id="photosCaptured" min="0" placeholder="Contoh: 412 foto" oninput="onFormChange()" />
+          </div>
+        </div>
+
+        <!-- Visual Pemakaian Baterai -->
+        <div class="batt-bar-wrap" id="batterySummaryBox">
+          <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700;">
+            <span>Status Baterai Drone: <span id="battStartEndTxt">- % &rarr; - %</span></span>
+            <span id="battUsedTxt" style="color:var(--teal);">Terpakai: - %</span>
+          </div>
+          <div class="batt-track"><div class="batt-fill" id="battFillBar" style="width:0%; background:var(--teal);"></div></div>
+          <div id="battHintTxt" style="font-size:11.5px; color:var(--text-muted);">Isi persentase baterai awal (Tab Info) dan baterai akhir di atas.</div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="btn-row" style="margin-bottom:12px; justify-content:space-between; align-items:center;">
+        <span style="font-size:12px; color:var(--text-muted); font-weight:700;" id="postProgressText">0 dari 6 item diperiksa</span>
+        <button type="button" class="btn btn-soft btn-sm" onclick="markAllPhase('post','PASS')">Tandai Semua Lulus</button>
+      </div>
+
+      <!-- Post-Flight Checklist Container -->
+      <div id="postChecklistContainer"></div>
+
+      <!-- Catatan Insiden / Anomali Detail -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title" style="color:var(--warn);">Catatan Insiden / Anomali &amp; Evaluasi Misi</h3>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="incidentStatus">Status Insiden / Anomali</label>
+            <select id="incidentStatus" onchange="onFormChange()">
+              <option value="Nihil (Misi Lancar Tanpa Anomali)">Nihil (Misi Lancar Tanpa Anomali)</option>
+              <option value="Anomali Minor (Perlu Pemantauan)">Anomali Minor (Perlu Pemantauan)</option>
+              <option value="Near-Miss / Gangguan Sinyal / Cuaca">Near-Miss / Gangguan Sinyal / Cuaca</option>
+              <option value="Insiden / Kerusakan Perangkat">Insiden / Kerusakan Perangkat</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="missionResult">Status Kelengkapan Data Pemetaan</label>
+            <select id="missionResult" onchange="onFormChange()">
+              <option value="Selesai 100% (Data Lengkap)">Selesai 100% (Data Lengkap)</option>
+              <option value="Selesai Sebagian (Perlu Misi Lanjutan)">Selesai Sebagian (Perlu Misi Lanjutan)</option>
+              <option value="Dibatalkan / Ditunda (Cuaca / Teknis)">Dibatalkan / Ditunda (Cuaca / Teknis)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="incidentNotes">Uraian Catatan Insiden / Anomali / Tindak Lanjut</label>
+          <textarea id="incidentNotes" placeholder="Tuliskan detail anomali (misal: angin mendadak naik, RTK sempat float, penggantian propeller, atau catatan kondisi area)..." oninput="onFormChange()"></textarea>
+        </div>
+      </div>
+
+      <!-- Tanda Tangan Digital -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Tanda Tangan Digital (Pengesahan Lapangan)</h3>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px;">Tanda Tangan Pilot (PIC)</label>
+            <div class="sig-pad-wrap">
+              <canvas id="sigPilot" class="sig-canvas"></canvas>
+              <div class="sig-toolbar">
+                <span>Tanda tangan dengan jari / mouse</span>
+                <button type="button" class="btn btn-muted btn-sm" onclick="clearSig('pilot')">Hapus</button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px;">Tanda Tangan Observer / Pengawas <span class="opt">(opsional)</span></label>
+            <div class="sig-pad-wrap">
+              <canvas id="sigObserver" class="sig-canvas"></canvas>
+              <div class="sig-toolbar">
+                <span>Tanda tangan dengan jari / mouse</span>
+                <button type="button" class="btn btn-muted btn-sm" onclick="clearSig('observer')">Hapus</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row" style="justify-content:space-between; margin-top:14px;">
+        <button type="button" class="btn btn-muted" onclick="switchTab('tab-pre')">&larr; Pre-Flight</button>
+        <div class="btn-row">
+          <button type="button" class="btn btn-outline" onclick="printCurrentReport()">Cetak / PDF A4</button>
+          <button type="button" class="btn btn-pass" onclick="saveReport()">Simpan Laporan</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: RIWAYAT & SINKRONISASI ==================== -->
+    <section id="tab-history" class="tab-pane">
+      <div class="section-banner dark">
+        <h2>Riwayat Log Penerbangan &amp; Sinkronisasi Perangkat</h2>
+        <p>Tersimpan otomatis secara offline di perangkat Anda dan dapat disinkronkan antar HP / Laptop lewat Cloud Sync.</p>
+      </div>
+
+      <!-- Kartu Sinkronisasi Cloud Antar Perangkat -->
+      <div class="card" style="border:1.5px solid #BFDBFE; background:#F8FAFC;">
+        <div class="card-header" style="margin-bottom:8px;">
+          <h3 class="card-title" style="color:var(--primary);">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+            Sinkronisasi Riwayat Antar Perangkat
+          </h3>
+          <span class="badge badge-neutral" id="syncStatusBadge">Lokal Saja</span>
+        </div>
+        <div id="syncStatusDesc" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+          Hubungkan ke Cloud Sync (Firebase / Google Drive) agar laporan yang diisi di HP Pilot A langsung muncul di HP Pilot B &amp; Laptop Kantor saat online.
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary btn-sm" id="btnSyncNow" onclick="syncNow(false)">Sinkronkan Sekarang</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="openSyncModal()">Atur Sinkronisasi Cloud</button>
+          <button type="button" class="btn btn-soft btn-sm" id="btnShareSyncLink" onclick="copySyncShareLink()" style="display:none;">Salin Link Sync HP Lain</button>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-val" id="statTotal">0</div>
+          <div class="metric-lbl">Total Laporan</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val" style="color:var(--pass);" id="statReady">0</div>
+          <div class="metric-lbl">Lulus / Siap</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val" style="color:var(--primary);" id="statTrackKm">0 km</div>
+          <div class="metric-lbl">Total Lintasan</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val" style="color:var(--teal);" id="statMinutes">0</div>
+          <div class="metric-lbl">Menit Terbang</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="btn-row" style="justify-content:space-between; align-items:center;">
+          <input type="text" id="historySearch" placeholder="Cari nama misi, pilot, lokasi, atau drone..." style="flex:1; min-width:180px;" oninput="renderHistory()" />
+          <div class="btn-row">
+            <button type="button" class="btn btn-soft btn-sm" onclick="exportAllJSON()">Backup JSON</button>
+            <label class="btn btn-muted btn-sm" style="margin:0;">
+              Impor JSON
+              <input type="file" accept=".json,application/json" style="display:none;" onchange="importJSON(event)" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div id="historyListContainer"></div>
+    </section>
+  </main>
+
+  <!-- BOTTOM FIXED ACTION BAR -->
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <div style="font-size:12px; min-width:0;">
+        <div style="font-weight:800; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="bottomSummaryStatus">Status: Draft Baru</div>
+        <div style="font-size:11px; color:var(--text-muted);" id="bottomPhotoCount">0 foto real-time &bull; 0 titik GPS</div>
+      </div>
+      <div class="btn-row" style="flex-shrink:0;">
+        <button type="button" class="btn btn-soft btn-sm" onclick="shareSummaryText()" title="Salin / Bagikan Ringkasan">Bagikan</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="printCurrentReport()">PDF / Cetak</button>
+        <button type="button" class="btn btn-pass btn-sm" onclick="saveReport()">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PENGATURAN SINKRONISASI CLOUD ANTAR PERANGKAT -->
+  <div id="syncModal" class="modal" role="dialog" aria-modal="true" aria-label="Pengaturan Sinkronisasi Cloud" onclick="if(event.target===this) closeSyncModal()">
+    <div class="modal-card light" style="max-width:520px;">
+      <div class="modal-head" style="background:linear-gradient(135deg, var(--primary-dark), var(--primary));">
+        <span>Pengaturan Sinkronisasi Antar Perangkat</span>
+        <button type="button" class="top-btn" onclick="closeSyncModal()">Tutup</button>
+      </div>
+      <div class="modal-body" style="color:var(--text);">
+        <p style="margin:0 0 10px 0; font-size:12.5px; color:var(--text-muted);">
+          Saat di lapangan tanpa sinyal, laporan tetap tersimpan <strong>100% offline</strong> di perangkat. Begitu perangkat mendapat sinyal internet, seluruh laporan otomatis tersinkronisasi ke semua HP/Laptop tim Anda.
+        </p>
+
+        <div class="field">
+          <label for="syncProvider">Pilih Server Sinkronisasi (Gratis)</label>
+          <select id="syncProvider" onchange="updateSyncFormUI()">
+            <option value="firebase">Firebase Realtime Database (Tercepat &amp; Tanpa Coding)</option>
+            <option value="gas">Google Drive / Apps Script Web App URL</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="syncUrlInput" id="syncUrlLabel">URL Firebase Realtime Database <span class="req">*</span></label>
+          <input type="text" id="syncUrlInput" placeholder="https://nama-proyek-default-rtdb.asia-southeast1.firebasedatabase.app" />
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="syncRoomInput">Kode Ruang / Tim <span class="req">*</span></label>
+            <input type="text" id="syncRoomInput" placeholder="Contoh: tim-mapping-1" />
+          </div>
+          <div class="field">
+            <label for="syncSecretInput">PIN / Auth Token <span class="opt">(opsional)</span></label>
+            <input type="text" id="syncSecretInput" placeholder="Kosongkan jika tidak pakai" />
+          </div>
+        </div>
+
+        <div id="syncTestMsg" style="font-size:12px; font-weight:700; margin:6px 0;"></div>
+
+        <details style="margin-top:8px; background:var(--surface-alt); border:1px solid var(--border-light); border-radius:10px; padding:9px; font-size:12px;">
+          <summary style="font-weight:800; color:var(--primary); cursor:pointer;">Panduan Singkat Membuat Server Sinkronisasi Gratis (2 Menit)</summary>
+          <div style="margin-top:8px; line-height:1.5; color:var(--text-muted);">
+            <strong>Cara 1 Ã¢â‚¬â€ Firebase Realtime Database (Paling Praktis):</strong>
+            <ol style="margin:4px 0 8px 0; padding-left:18px;">
+              <li>Buka <strong>console.firebase.google.com</strong> Ã¢â€ â€™ <em>Create a project</em>.</li>
+              <li>Di menu kiri pilih <strong>Build Ã¢â€ â€™ Realtime Database Ã¢â€ â€™ Create Database</strong> (pilih lokasi Singapore/Asia).</li>
+              <li>Pilih <strong>Start in test mode</strong> (atau atur Rules agar tim bisa baca/tulis pada node <code>drone_mapping</code>).</li>
+              <li>Salin URL database (contoh: <code>https://xxx-default-rtdb.asia-southeast1.firebasedatabase.app</code>) lalu tempel di atas dan isi <strong>Kode Ruang</strong> yang sama di semua HP.</li>
+            </ol>
+            <strong>Cara 2 Ã¢â‚¬â€ Google Drive / Sheets (Apps Script):</strong>
+            <div style="margin-top:4px;">Deploy file <code>google-apps-script.gs</code> di <strong>script.google.com</strong> sebagai Web App (<em>Anyone</em>), lalu tempel URL <code>/exec</code> di atas.</div>
+          </div>
+        </details>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-muted btn-sm" style="color:var(--fail);" onclick="disableCloudSync()">Matikan Sync</button>
+        <div class="btn-row">
+          <button type="button" class="btn btn-soft btn-sm" onclick="copySyncShareLinkFromModal()">Salin Link HP Lain</button>
+          <button type="button" class="btn btn-pass btn-sm" onclick="saveAndTestSyncConfig()">Simpan &amp; Sinkronkan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: POP-UP IZIN LOKASI GPS -->
+  <div id="gpsPermissionModal" class="modal" role="dialog" aria-modal="true" aria-label="Izinkan Akses Lokasi GPS" onclick="if(event.target===this) closeGpsPermissionModal()">
+    <div class="modal-card light" style="max-width:480px;">
+      <div class="modal-head">
+        <span>Izinkan Akses Lokasi (GPS)</span>
+        <button type="button" class="top-btn" onclick="closeGpsPermissionModal()">Tutup</button>
+      </div>
+      <div class="modal-body" style="color:var(--text);">
+        <div class="gps-perm-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+        </div>
+        <div style="text-align:center;">
+          <h3 id="gpsModalHeading" style="margin:0 0 6px 0; font-size:16px; color:var(--text);">Aktifkan &amp; Izinkan Lokasi GPS</h3>
+          <p id="gpsModalDesc" style="margin:0; font-size:12.5px; color:var(--text-muted);">
+            Form ini memerlukan izin lokasi GPS perangkat untuk mengunci titik <strong>Home Point / Take-Off</strong>, titik <strong>GCP/AOI</strong>, dan stempel koordinat pada foto real-time.
+          </p>
+        </div>
+
+        <div style="margin-top:12px;">
+          <button type="button" class="btn btn-teal btn-block" id="btnModalAllowGps" onclick="requestGpsFromModal(true)">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+            Izinkan &amp; Ambil Lokasi Sekarang
+          </button>
+        </div>
+
+        <div id="gpsModalStatus" style="margin-top:8px; font-size:12px; text-align:center; font-weight:700; color:var(--teal);"></div>
+
+        <div id="gpsDiagBox" style="display:none;"></div>
+
+        <!-- Alternatif Cepat: Tempel Koordinat dari Google Maps / Aplikasi GPS -->
+        <div class="gps-paste-box">
+          <div style="font-size:12px; font-weight:800; color:var(--text); margin-bottom:4px;">Alternatif Cepat (Jika Browser HP Memblokir GPS File Lokal)</div>
+          <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:7px;">
+            Salin titik dari <strong>Google Maps</strong> / aplikasi <strong>GPS Essentials / DJI Pilot</strong> lalu tempel di bawah (otomatis terbaca format Desimal, DMS, maupun link Maps):
+          </div>
+          <input type="text" id="gpsQuickPasteInput" placeholder="Contoh: -6.201234, 106.817890 atau link Google Maps" style="font-size:12.5px; padding:8px 10px;" />
+          <div class="btn-row" style="margin-top:7px;">
+            <button type="button" class="btn btn-soft btn-sm" style="flex:1;" onclick="pasteFromClipboardToGps()">Tempel Clipboard</button>
+            <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="applyQuickPasteCoord()">Terapkan Koordinat</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-muted btn-sm" onclick="closeGpsPermissionModal()">Nanti Saja</button>
+        <button type="button" class="btn btn-outline btn-sm" style="border-color:var(--teal); color:var(--teal);" onclick="requestGpsFromModal(false)">Coba Mode Cepat (Non-High)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LIVE REAL-TIME CAMERA -->
+  <div id="cameraModal" class="modal" role="dialog" aria-modal="true" aria-label="Kamera Real-Time">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span id="camModalTitle">Ambil Foto Real-Time</span>
+        <button type="button" class="top-btn" onclick="closeCameraModal()">Tutup</button>
+      </div>
+      <div class="cam-stage">
+        <video id="camVideo" autoplay playsinline muted></video>
+        <div class="cam-hud" id="camHud">Mengaktifkan kamera...</div>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-bottom:8px;">
+          <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; cursor:pointer;">
+            <input type="checkbox" id="camWatermarkToggle" checked style="width:auto;" />
+            Sematkan Watermark Waktu &amp; GPS pada foto
+          </label>
+          <button type="button" class="btn btn-muted btn-sm" onclick="flipCamera()">Ganti Kamera</button>
+        </div>
+        <input type="text" id="camCaptionInput" placeholder="Keterangan foto (misal: Kondisi Propeller & Gimbal)" style="background:#1E293B; color:#fff; border-color:#334155;" />
+        <div id="camErrorFallback" style="display:none; margin-top:10px; padding:10px; background:#7F1D1D; border-radius:8px; font-size:12px;">
+          Browser membatasi akses kamera langsung pada mode file lokal. Gunakan tombol <strong>Kamera Bawaan HP</strong> di bawah untuk tetap mengambil foto real-time.
+        </div>
+      </div>
+      <div class="modal-foot">
+        <label class="btn btn-muted btn-sm" style="margin:0;">
+          Kamera Bawaan HP
+          <input type="file" id="camNativeFallbackInput" accept="image/*" capture="environment" style="display:none;" onchange="handleNativePhotoInput(event)" />
+        </label>
+        <button type="button" class="btn btn-pass" id="btnShutter" onclick="captureLivePhoto()">Ambil Foto Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PHOTO LIGHTBOX -->
+  <div id="lightboxModal" class="modal" onclick="if(event.target===this) closeLightbox()">
+    <div class="modal-card" style="max-width:680px;">
+      <div class="modal-head">
+        <span id="lightboxTitle">Preview Foto</span>
+        <button type="button" class="top-btn" onclick="closeLightbox()">Tutup</button>
+      </div>
+      <div style="background:#000; text-align:center; max-height:74vh; overflow:auto;">
+        <img id="lightboxImg" src="" alt="Preview Foto Lapangan" style="max-width:100%; max-height:72vh; display:block; margin:0 auto;" />
+      </div>
+      <div class="modal-body" id="lightboxMeta" style="font-size:12px; color:#CBD5E1;"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- HIDDEN PRINT REPORT CONTAINER -->
+  <div id="printReport"></div>
+
+  <script>
+    /* ============================================================
+       DATA DEFINITIONS: PRE-FLIGHT & POST-FLIGHT ITEMS
+       ============================================================ */
+    const PRE_ITEMS = [
+      {
+        id: 'pre_fisik',
+        title: 'Fisik Drone (dengan Foto Real-Time)',
+        desc: 'Periksa rangka/arm tidak retak, propeller terpasang kencang & mulus, motor bebas hambatan, landing gear kokoh, sensor visual bersih. Ambil foto real-time kondisi fisik drone.',
+        critical: true,
+        supportsPhoto: true,
+        photoLabel: 'Foto Real-Time Fisik Drone (Pre-Flight)',
+        photoPresets: ['Tampak Depan & Gimbal', 'Propeller & Arm', 'Baterai Terpasang', 'Area Take-Off']
+      },
+      {
+        id: 'pre_kamera',
+        title: 'Kamera & Penyimpanan',
+        desc: 'Gimbal clamp sudah dilepas, lensa kamera bersih & bebas embun, kartu microSD terpasang, ruang penyimpanan cukup (sudah diformat), setting format/shutter pemetaan sesuai.',
+        critical: true
+      },
+      {
+        id: 'pre_bat_drone',
+        title: 'Baterai Drone (dengan Foto Info Cell di Remote)',
+        desc: 'Baterai terkunci sempurna, fisik tidak menggelembung, tegangan tiap cell seimbang (selisih < 0.05V), daya penuh/cukup (>= 90%), suhu normal. Foto tampilan layar remote pada menu info cell baterai.',
+        critical: true,
+        supportsPhoto: true,
+        photoLabel: 'Foto Tampilan Remote Drone: Info Cell Baterai, Voltase & Suhu',
+        photoPresets: ['Info Cell Baterai (Voltase/Sel)', 'Suhu & Cycle Count Baterai', 'Status Daya Baterai di Layar RC']
+      },
+      {
+        id: 'pre_bat_rc',
+        title: 'Baterai Remote',
+        desc: 'Daya Remote Controller / Smart Controller / tablet cukup (>= 70%), antena terpasang baik, kabel koneksi layar aman.',
+        critical: true
+      },
+      {
+        id: 'pre_telemetri',
+        title: 'Telemetri (dengan Foto Tampilan Layar Remote)',
+        desc: 'Tautan sinyal RC & video live stabil, kunci satelit GNSS memadai (>= 12 satelit / RTK Fixed bila RTK), Home Point terekam akurat, RTH altitude aman. Foto tampilan utama layar remote sebelum take-off.',
+        critical: true,
+        supportsPhoto: true,
+        photoLabel: 'Foto Tampilan Remote Drone: Telemetri, Satelit/RTK & Jalur Misi',
+        photoPresets: ['Layar Remote: Satelit GNSS / RTK', 'Layar Remote: Jalur Misi (Flight Plan)', 'Layar Remote: Home Point & RTH', 'Layar Remote: Status Keseluruhan']
+      },
+      {
+        id: 'pre_sistem',
+        title: 'Sistem & Kalibrasi',
+        desc: 'Tidak ada peringatan error IMU/Kompas/ESC, kalibrasi kompas dilakukan bila pindah lokasi jauh, Failsafe & Geofence aktif, jalur terbang (flight plan / KML) sudah diverifikasi.',
+        critical: true
+      },
+      {
+        id: 'pre_cuaca',
+        title: 'Pemantauan Perubahan Angin & Cuaca',
+        desc: 'Arah & kecepatan angin dalam batas aman spesifikasi drone, tidak ada tanda hujan/petir mendekat, jarak pandang jelas untuk VLOS.',
+        critical: true
+      },
+      {
+        id: 'pre_safety',
+        title: 'Area Take-Off, Ruang Udara & Uji Hover (Tambahan)',
+        desc: 'Landing pad datar bebas debu/kerikil, area aman dari orang/halangan, bebas zona terlarang (NFZ/KKOP), izin terbang siap, uji hover 3-5m stabil sebelum auto-mission.',
+        critical: true
+      },
+      {
+        id: 'pre_lintasan',
+        title: 'Verifikasi Panjang Lintasan & Jalur Terbang',
+        desc: 'Pastikan total panjang lintasan sesuai form di atas, jalur bebas halangan/kontur ekstrem, dan kapasitas baterai mencukupi hingga RTH. Ambil foto rencana panjang lintasan di layar remote.',
+        critical: true,
+        supportsPhoto: true,
+        photoLabel: 'Foto Rencana Panjang Lintasan di Layar Remote / Aplikasi Mapping',
+        photoPresets: ['Rencana Panjang Lintasan di Layar RC', 'Batas Area & Grid Jalur Terbang', 'Profil Elevasi / Terrain Follow']
+      }
+    ];
+
+    const POST_ITEMS = [
+      {
+        id: 'post_telemetri',
+        title: 'Data Telemetri Pasca Terbang',
+        desc: 'Periksa log penerbangan, pastikan jumlah foto & cakupan jalur pemetaan lengkap, cek log RTK/PPK (.obs/.mrk) bila digunakan serta sampel ketajaman foto.',
+        critical: true
+      },
+      {
+        id: 'post_shutdown',
+        title: 'Shutdown',
+        desc: 'Motor berhenti total, matikan drone terlebih dahulu baru remote controller, lepaskan baterai, pasang kembali gimbal clamp dan penutup lensa.',
+        critical: true
+      },
+      {
+        id: 'post_fisik',
+        title: 'Inspeksi Fisik',
+        desc: 'Periksa rangka, propeller, suhu motor (tidak overheat), gimbal/lensa kamera, dan landing gear dari benturan, debu, atau kerusakan pasca mendarat.',
+        critical: true,
+        supportsPhoto: true,
+        photoLabel: 'Foto Real-Time Kondisi Pasca Terbang (Opsional / Bukti)',
+        photoPresets: ['Kondisi Drone Pasca Mendarat', 'Propeller & Motor', 'Area Mendarat', 'Bukti Anomali / Kerusakan']
+      },
+      {
+        id: 'post_baterai',
+        title: 'Baterai (Persentase & Foto Info Cell Akhir di Remote)',
+        desc: 'Persentase sisa baterai dicatat pada form di atas, periksa tegangan cell & suhu baterai di layar remote sebelum dimatikan, cek fisik tidak bengkak, simpan dalam LiPo safe bag.',
+        critical: true,
+        supportsPhoto: true,
+        photoLabel: 'Foto Tampilan Remote Drone: Sisa % & Info Cell Baterai Akhir',
+        photoPresets: ['Info Cell Baterai Pasca Terbang', 'Suhu & Sisa % Baterai di Layar RC', 'Ringkasan Misi di Layar RC']
+      },
+      {
+        id: 'post_pelaporan',
+        title: 'Pelaporan',
+        desc: 'Backup data microSD ke media penyimpanan lapangan, verifikasi file tidak korup, catat log terbang & siklus baterai, serta laporkan penyelesaian misi.',
+        critical: false
+      },
+      {
+        id: 'post_insiden',
+        title: 'Catatan Insiden / Anomali Dilengkapi',
+        desc: 'Pastikan status insiden/anomali di bagian bawah sudah diisi lengkap (tulis Nihil jika lancar, atau uraikan detail bila ada gangguan/near-miss).',
+        critical: false
+      }
+    ];
+
+    /* ============================================================
+       APPLICATION STATE & INDEXEDDB OFFLINE STORAGE
+       ============================================================ */
+    const DB_NAME = 'DroneMappingChecklistDB';
+    const DB_VERSION = 1;
+    const STORE_REPORTS = 'reports';
+    const STORE_META = 'meta';
+    let dbPromise = null;
+
+    function openDB() {
+      if (dbPromise) return dbPromise;
+      dbPromise = new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          resolve(null);
+          return;
+        }
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_REPORTS)) {
+            db.createObjectStore(STORE_REPORTS, { keyPath: 'id' });
+          }
+          if (!db.objectStoreNames.contains(STORE_META)) {
+            db.createObjectStore(STORE_META, { keyPath: 'key' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+      });
+      return dbPromise;
+    }
+
+    async function dbPut(storeName, value) {
+      const db = await openDB();
+      if (!db) {
+        try {
+          if (storeName === STORE_META) {
+            localStorage.setItem('dmc_' + value.key, JSON.stringify(value));
+          } else {
+            const arr = JSON.parse(localStorage.getItem('dmc_reports') || '[]');
+            const idx = arr.findIndex(r => r.id === value.id);
+            if (idx >= 0) arr[idx] = value; else arr.push(value);
+            localStorage.setItem('dmc_reports', JSON.stringify(arr));
+          }
+        } catch (err) {
+          showToast('Penyimpanan penuh! Kurangi jumlah/ukuran foto.');
+        }
+        return;
+      }
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, 'readwrite');
+        tx.objectStore(storeName).put(value);
+        tx.oncomplete = () => resolve();
+        tx.onerror = (e) => reject(e);
+      });
+    }
+
+    async function dbGet(storeName, key) {
+      const db = await openDB();
+      if (!db) {
+        try {
+          if (storeName === STORE_META) {
+            return JSON.parse(localStorage.getItem('dmc_' + key) || 'null');
+          }
+          const arr = JSON.parse(localStorage.getItem('dmc_reports') || '[]');
+          return arr.find(r => r.id === key) || null;
+        } catch { return null; }
+      }
+      return new Promise((resolve) => {
+        const tx = db.transaction(storeName, 'readonly');
+        const req = tx.objectStore(storeName).get(key);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(null);
+      });
+    }
+
+    async function dbGetAllReports() {
+      const db = await openDB();
+      if (!db) {
+        try { return JSON.parse(localStorage.getItem('dmc_reports') || '[]'); } catch { return []; }
+      }
+      return new Promise((resolve) => {
+        const tx = db.transaction(STORE_REPORTS, 'readonly');
+        const req = tx.objectStore(STORE_REPORTS).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => resolve([]);
+      });
+    }
+
+    async function dbDeleteReport(id) {
+      const db = await openDB();
+      if (!db) {
+        const arr = JSON.parse(localStorage.getItem('dmc_reports') || '[]').filter(r => r.id !== id);
+        localStorage.setItem('dmc_reports', JSON.stringify(arr));
+        return;
+      }
+      return new Promise((resolve) => {
+        const tx = db.transaction(STORE_REPORTS, 'readwrite');
+        tx.objectStore(STORE_REPORTS).delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+      });
+    }
+
+    function createBlankState() {
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      const code = `MAP-${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}`;
+      const dateStr = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+
+      const checks = {};
+      [...PRE_ITEMS, ...POST_ITEMS].forEach(item => {
+        checks[item.id] = { status: '', note: '' };
+      });
+
+      return {
+        id: 'rep_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        code,
+        createdAt: now.toISOString(),
+        updatedAt: now.toISOString(),
+        info: {
+          pilotName: '',
+          observerName: '',
+          missionName: '',
+          missionType: 'Fotogrametri / Orthomosaic',
+          missionDate: dateStr,
+          pilotCert: '',
+          projectClient: '',
+          planAltitude: '',
+          planGsd: '',
+          planOverlap: '',
+          planArea: '',
+          locationName: '',
+          lat: '',
+          lon: '',
+          alt: '',
+          gpsAccuracy: null,
+          gpsCapturedAt: '',
+          droneModel: '',
+          droneSerial: '',
+          batteryId: '',
+          batteryStart: '',
+          rcBatteryStart: '',
+          payloadSensor: '',
+          rtkMode: 'RTK Fixed (Base / NTRIP)',
+          weatherCondition: 'Cerah',
+          terrainCondition: 'Datar / Terbuka',
+          windSpeed: '',
+          temperature: '',
+          visibility: 'Baik (> 5 km)',
+          obstacles: ''
+        },
+        waypoints: [],
+        checks,
+        photos: {
+          pre_fisik: [],
+          pre_bat_drone: [],
+          pre_telemetri: [],
+          pre_lintasan: [],
+          post_fisik: [],
+          post_baterai: []
+        },
+        trackPlan: {
+          trackLength: '',
+          trackUnit: 'm',
+          trackLines: '',
+          trackSpeed: '',
+          trackEstDuration: '',
+          trackBatteries: '',
+          trackNotes: ''
+        },
+        syncStatus: 'pending',
+        postMeta: {
+          takeoffTime: '',
+          landingTime: '',
+          flightDuration: '',
+          batteryEnd: '',
+          rcBatteryEnd: '',
+          photosCaptured: '',
+          incidentStatus: 'Nihil (Misi Lancar Tanpa Anomali)',
+          missionResult: 'Selesai 100% (Data Lengkap)',
+          incidentNotes: ''
+        },
+        signatures: {
+          pilot: '',
+          observer: ''
+        }
+      };
+    }
+
+    let state = createBlankState();
+    let savedReports = [];
+    let draftTimer = null;
+
+    /* ============================================================
+       COORDINATE UTILITIES (DMS & UTM WGS84)
+       ============================================================ */
+    function toDMS(deg, isLat) {
+      if (isNaN(deg)) return '-';
+      const dir = isLat ? (deg >= 0 ? 'N' : 'S') : (deg >= 0 ? 'E' : 'W');
+      const abs = Math.abs(deg);
+      const d = Math.floor(abs);
+      const mFloat = (abs - d) * 60;
+      const m = Math.floor(mFloat);
+      const s = ((mFloat - m) * 60).toFixed(2);
+      return `${d}Ã‚Â°${String(m).padStart(2,'0')}'${String(s).padStart(5,'0')}" ${dir}`;
+    }
+
+    function latLonToUTM(lat, lon) {
+      if (isNaN(lat) || isNaN(lon) || lat < -80 || lat > 84 || lon < -180 || lon > 180) return '-';
+      const a = 6378137.0;
+      const f = 1 / 298.257223563;
+      const k0 = 0.9996;
+      const e2 = f * (2 - f);
+      const ep2 = e2 / (1 - e2);
+
+      const zone = Math.floor((lon + 180) / 6) + 1;
+      const lon0 = ((zone - 1) * 6 - 180 + 3) * Math.PI / 180;
+      const latRad = lat * Math.PI / 180;
+      const lonRad = lon * Math.PI / 180;
+
+      const N = a / Math.sqrt(1 - e2 * Math.sin(latRad) * Math.sin(latRad));
+      const T = Math.tan(latRad) * Math.tan(latRad);
+      const C = ep2 * Math.cos(latRad) * Math.cos(latRad);
+      const A = Math.cos(latRad) * (lonRad - lon0);
+
+      const M = a * (
+        (1 - e2 / 4 - 3 * e2 * e2 / 64 - 5 * e2 * e2 * e2 / 256) * latRad
+        - (3 * e2 / 8 + 3 * e2 * e2 / 32 + 45 * e2 * e2 * e2 / 1024) * Math.sin(2 * latRad)
+        + (15 * e2 * e2 / 256 + 45 * e2 * e2 * e2 / 1024) * Math.sin(4 * latRad)
+        - (35 * e2 * e2 * e2 / 3072) * Math.sin(6 * latRad)
+      );
+
+      let easting = k0 * N * (
+        A + (1 - T + C) * Math.pow(A, 3) / 6
+        + (5 - 18 * T + T * T + 72 * C - 58 * ep2) * Math.pow(A, 5) / 120
+      ) + 500000.0;
+
+      let northing = k0 * (
+        M + N * Math.tan(latRad) * (
+          A * A / 2
+          + (5 - T + 9 * C + 4 * C * C) * Math.pow(A, 4) / 24
+          + (61 - 58 * T + T * T + 600 * C - 330 * ep2) * Math.pow(A, 6) / 720
+        )
+      );
+
+      const hemi = lat >= 0 ? 'N' : 'S';
+      if (lat < 0) northing += 10000000.0;
+      return `${zone}${hemi} ${easting.toFixed(1)}mE ${northing.toFixed(1)}mN`;
+    }
+
+    function updateCoordConversions() {
+      const lat = parseFloat(state.info.lat);
+      const lon = parseFloat(state.info.lon);
+      const dmsEl = document.getElementById('dmsText');
+      const utmEl = document.getElementById('utmText');
+      if (!isNaN(lat) && !isNaN(lon)) {
+        dmsEl.textContent = `${toDMS(lat, true)}, ${toDMS(lon, false)}`;
+        utmEl.textContent = latLonToUTM(lat, lon);
+      } else {
+        dmsEl.textContent = '-';
+        utmEl.textContent = '-';
+      }
+      renderMinimap();
+    }
+
+    /* ============================================================
+       GPS REAL-TIME CAPTURE, PERMISSION POPUP & SMART FALLBACK
+       ============================================================ */
+    let gpsWatchId = null;
+    let gpsModalTarget = 'primary'; // 'primary' | 'track' | 'waypoint'
+
+    function isLocalInsecureContext() {
+      const proto = window.location.protocol;
+      return (!window.isSecureContext) || proto === 'file:' || proto === 'content:';
+    }
+
+    async function checkGeoPermissionState() {
+      try {
+        if (navigator.permissions && navigator.permissions.query) {
+          const res = await navigator.permissions.query({ name: 'geolocation' });
+          return res.state; // 'granted' | 'prompt' | 'denied'
+        }
+      } catch {}
+      return 'unknown';
+    }
+
+    function openGpsPermissionModal(target, errorObj) {
+      gpsModalTarget = target || 'primary';
+      const modal = document.getElementById('gpsPermissionModal');
+      const heading = document.getElementById('gpsModalHeading');
+      const desc = document.getElementById('gpsModalDesc');
+      const statusEl = document.getElementById('gpsModalStatus');
+      const diagBox = document.getElementById('gpsDiagBox');
+
+      statusEl.textContent = '';
+      diagBox.style.display = 'none';
+      diagBox.innerHTML = '';
+
+      if (target === 'waypoint') {
+        heading.textContent = 'Izinkan Lokasi untuk Titik Tambahan';
+      } else {
+        heading.textContent = 'Aktifkan & Izinkan Lokasi GPS';
+      }
+
+      if (errorObj) {
+        showGpsDiagnosisInModal(errorObj);
+      } else if (isLocalInsecureContext()) {
+        const proto = window.location.protocol;
+        diagBox.style.display = 'block';
+        diagBox.innerHTML = `
+          <div class="gps-help-box">
+            <strong>Info Penting Mode File Lokal (${escapeHtml(proto)})</strong><br/>
+            Tekan tombol <strong>Izinkan &amp; Ambil Lokasi Sekarang</strong> di atas terlebih dahulu. Jika Chrome/Safari di HP tetap menolak tanpa memunculkan pop-up izin sistem, itu karena kebijakan keamanan Chrome/Safari memblokir GPS pada file lokal (<code>file://</code> / <code>content://</code>).
+            <ol>
+              <li>Buka file ini menggunakan <strong>Firefox Android</strong> (mendukung GPS file lokal), <strong>atau</strong></li>
+              <li>Upload file HTML ini ke <strong>GitHub Pages / Netlify</strong> (HTTPS gratis) agar GPS &amp; kamera langsung muncul pop-up izin di Chrome HP, <strong>atau</strong></li>
+              <li>Gunakan kotak <strong>Tempel Koordinat</strong> di bawah dari Google Maps / DJI Pilot.</li>
+            </ol>
+          </div>`;
+      } else {
+        desc.innerHTML = 'Tekan tombol di bawah lalu pilih <strong>"Izinkan" (Allow)</strong> pada pop-up browser agar titik koordinat pemetaan terkunci otomatis.';
+      }
+
+      modal.classList.add('open');
+    }
+
+    function closeGpsPermissionModal() {
+      document.getElementById('gpsPermissionModal').classList.remove('open');
+    }
+
+    function showGpsDiagnosisInModal(err) {
+      const diagBox = document.getElementById('gpsDiagBox');
+      const statusEl = document.getElementById('gpsModalStatus');
+      const rawMsg = (err && err.message) ? err.message : '';
+      const isSecureBlock = (!window.isSecureContext) || /secure|origin|only secure/i.test(rawMsg);
+      diagBox.style.display = 'block';
+
+      if (err && err.code === 1 && isSecureBlock) {
+        statusEl.innerHTML = '<span style="color:var(--fail);">Browser memblokir GPS karena file dibuka dari penyimpanan lokal.</span>';
+        diagBox.innerHTML = `
+          <div class="gps-help-box err">
+            <strong>Penyebab: File dibuka via <code>${escapeHtml(window.location.protocol)}</code> di Chrome/Safari HP</strong>
+            <p style="margin:5px 0 0 0;">Chrome &amp; Safari di HP secara bawaan <strong>tidak menampilkan pop-up "Izinkan Lokasi"</strong> pada file lokal (<code>file://</code> / <code>content://</code>). Solusi paling mudah:</p>
+            <ol>
+              <li><strong>Buka di browser Firefox Android</strong> Ã¢â‚¬â€ Firefox mengizinkan pop-up izin lokasi untuk file HTML lokal.</li>
+              <li><strong>Atau buka via link HTTPS (GitHub Pages)</strong> Ã¢â‚¬â€ setelah dibuka sekali, form tetap bisa dipakai offline di lapangan dengan pop-up izin lokasi normal.</li>
+              <li><strong>Atau langsung tempel koordinat</strong> dari Google Maps / aplikasi GPS HP pada kotak di bawah ini.</li>
+            </ol>
+          </div>`;
+      } else if (err && err.code === 1) {
+        statusEl.innerHTML = '<span style="color:var(--fail);">Izin lokasi ditolak oleh browser / HP.</span>';
+        diagBox.innerHTML = `
+          <div class="gps-help-box err">
+            <strong>Cara Mengaktifkan Kembali Izin Lokasi di HP:</strong>
+            <ol>
+              <li>Pastikan tombol <strong>Lokasi / GPS</strong> di bar notifikasi HP dalam keadaan <strong>AKTIF (ON)</strong>.</li>
+              <li>Di browser Chrome/Safari, ketuk ikon <strong>gembok / pengaturan (&#9881; / &#9432;)</strong> di sebelah alamat halaman.</li>
+              <li>Pilih <strong>Izin (Permissions) &rarr; Lokasi (Location) &rarr; Izinkan (Allow)</strong>.</li>
+              <li>Kembali ke halaman ini lalu tekan <strong>Izinkan &amp; Ambil Lokasi Sekarang</strong>.</li>
+            </ol>
+          </div>`;
+      } else if (err && (err.code === 2 || err.code === 3)) {
+        statusEl.innerHTML = '<span style="color:var(--warn);">Sinyal satelit GPS belum terkunci (Timeout / Di dalam ruangan).</span>';
+        diagBox.innerHTML = `
+          <div class="gps-help-box">
+            <strong>Tips Mengunci GPS di HP:</strong>
+            <ol>
+              <li>Pastikan <strong>GPS / Lokasi HP aktif</strong> dengan mode <em>Akurasi Tinggi</em>.</li>
+              <li>Bergeser ke area terbuka (dekat jendela / luar ruangan) lalu tekan <strong>Coba Mode Cepat (Non-High)</strong> di bawah.</li>
+            </ol>
+          </div>`;
+      } else {
+        statusEl.innerHTML = `<span style="color:var(--fail);">Gagal mengambil GPS: ${escapeHtml(gpsErrorText(err))}</span>`;
+      }
+    }
+
+    // 2-Stage Smart Geolocation: High Accuracy -> automatic fallback to Standard/Fused Accuracy
+    function requestLocationSmart(preferHighAccuracy, onSuccess, onError, onProgress) {
+      if (!navigator.geolocation) {
+        onError({ code: 0, message: 'Browser tidak mendukung fitur Geolocation GPS.' });
+        return;
+      }
+
+      const tryFallback = () => {
+        if (onProgress) onProgress('Sinyal satelit lambat, mencoba mode GPS cepat (fused/jaringan)...');
+        navigator.geolocation.getCurrentPosition(
+          onSuccess,
+          onError,
+          { enableHighAccuracy: false, timeout: 12000, maximumAge: 60000 }
+        );
+      };
+
+      if (!preferHighAccuracy) {
+        tryFallback();
+        return;
+      }
+
+      if (onProgress) onProgress('Meminta izin lokasi & mencari sinyal satelit GPS...');
+      navigator.geolocation.getCurrentPosition(
+        onSuccess,
+        (err) => {
+          // If permission denied, don't retry silently Ã¢â‚¬â€ report immediately
+          if (err && err.code === 1) {
+            onError(err);
+          } else {
+            // Code 2 (unavailable) or 3 (timeout): automatically fallback to non-high accuracy!
+            tryFallback();
+          }
+        },
+        { enableHighAccuracy: true, timeout: 12000, maximumAge: 5000 }
+      );
+    }
+
+    function requestGpsFromModal(highAcc) {
+      const btn = document.getElementById('btnModalAllowGps');
+      const statusEl = document.getElementById('gpsModalStatus');
+      btn.disabled = true;
+      statusEl.style.color = 'var(--teal)';
+      statusEl.textContent = 'Meminta izin lokasi dari perangkat...';
+
+      requestLocationSmart(
+        highAcc,
+        (pos) => {
+          btn.disabled = false;
+          closeGpsPermissionModal();
+          if (gpsModalTarget === 'waypoint') {
+            saveWaypointFromPosition(pos);
+          } else if (gpsModalTarget === 'track') {
+            applyPrimaryGps(pos);
+            startGpsWatch();
+          } else {
+            applyPrimaryGps(pos);
+            showToast(`Koordinat GPS terkunci (Ã‚Â±${Math.round(pos.coords.accuracy)}m)`);
+          }
+        },
+        (err) => {
+          btn.disabled = false;
+          document.getElementById('gpsStatusMsg').innerHTML =
+            `<span style="color:var(--fail);">Gagal mengambil GPS: ${escapeHtml(gpsErrorText(err))}.</span>`;
+          showGpsDiagnosisInModal(err);
+        },
+        (msg) => {
+          statusEl.textContent = msg;
+        }
+      );
+    }
+
+    async function capturePrimaryGps(skipPreModal) {
+      if (!navigator.geolocation) {
+        openGpsPermissionModal('primary', { code: 0, message: 'Perangkat/browser tidak mendukung Geolocation GPS.' });
+        return;
+      }
+
+      // If permission is explicitly denied, open helpful popup directly
+      const perm = await checkGeoPermissionState();
+      if (!skipPreModal && perm === 'denied') {
+        openGpsPermissionModal('primary', { code: 1, message: 'Izin lokasi ditolak.' });
+        return;
+      }
+
+      const btn = document.getElementById('btnGetGps');
+      const msg = document.getElementById('gpsStatusMsg');
+      btn.disabled = true;
+      msg.innerHTML = '<span>Meminta izin lokasi &amp; mencari sinyal GPS...</span>';
+
+      requestLocationSmart(
+        true,
+        (pos) => {
+          btn.disabled = false;
+          applyPrimaryGps(pos);
+          showToast(`Koordinat GPS terkunci (Ã‚Â±${Math.round(pos.coords.accuracy)}m)`);
+        },
+        (err) => {
+          btn.disabled = false;
+          msg.innerHTML = `<span style="color:var(--fail);">Gagal mengambil GPS: ${escapeHtml(gpsErrorText(err))}. <button type="button" class="chip" onclick="openGpsPermissionModal('primary')">Buka Pop-up Izin Lokasi</button></span>`;
+          openGpsPermissionModal('primary', err);
+        },
+        (progressText) => {
+          msg.innerHTML = `<span>${escapeHtml(progressText)}</span>`;
+        }
+      );
+    }
+
+    function toggleGpsTracking() {
+      const btn = document.getElementById('btnTrackGps');
+      if (gpsWatchId !== null) {
+        navigator.geolocation.clearWatch(gpsWatchId);
+        gpsWatchId = null;
+        btn.textContent = 'Kunci Akurasi Tinggi (Live)';
+        btn.style.background = '#fff';
+        btn.style.color = 'var(--teal)';
+        showToast('Pelacakan GPS dihentikan & titik dikunci.');
+        return;
+      }
+      if (!navigator.geolocation) {
+        openGpsPermissionModal('track', { code: 0, message: 'Browser tidak mendukung GPS.' });
+        return;
+      }
+      startGpsWatch();
+    }
+
+    function startGpsWatch() {
+      const btn = document.getElementById('btnTrackGps');
+      const msg = document.getElementById('gpsStatusMsg');
+      btn.textContent = 'Hentikan & Kunci Titik';
+      btn.style.background = 'var(--teal)';
+      btn.style.color = '#fff';
+      msg.innerHTML = '<span>Mode Live Tracking aktif Ã¢â‚¬â€ menunggu akurasi satelit terbaik...</span>';
+      gpsWatchId = navigator.geolocation.watchPosition(
+        (pos) => {
+          applyPrimaryGps(pos);
+          msg.innerHTML = `<span>Live GPS aktif Ã¢â‚¬â€ Akurasi saat ini: <strong>Ã‚Â±${pos.coords.accuracy.toFixed(1)} m</strong> (tekan Hentikan bila sudah akurat)</span>`;
+        },
+        (err) => {
+          navigator.geolocation.clearWatch(gpsWatchId);
+          gpsWatchId = null;
+          btn.textContent = 'Kunci Akurasi Tinggi (Live)';
+          btn.style.background = '#fff';
+          btn.style.color = 'var(--teal)';
+          msg.innerHTML = `<span style="color:var(--fail);">Error Live GPS: ${escapeHtml(gpsErrorText(err))}</span>`;
+          openGpsPermissionModal('track', err);
+        },
+        { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 }
+      );
+    }
+
+    // Smart parser for decimal coords, Google Maps URLs, or DMS strings
+    function parseAnyCoordinateString(raw) {
+      if (!raw) return null;
+      const text = raw.trim();
+
+      // 1. Google Maps URL patterns: @lat,lon or q=lat,lon or ll=lat,lon or !3dlat!4dlon
+      const bangMatch = text.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/);
+      if (bangMatch) {
+        return { lat: parseFloat(bangMatch[1]), lon: parseFloat(bangMatch[2]) };
+      }
+      const urlMatch = text.match(/(?:@|[?&](?:q|ll|destination|query)=)\s*(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/i);
+      if (urlMatch) {
+        return { lat: parseFloat(urlMatch[1]), lon: parseFloat(urlMatch[2]) };
+      }
+
+      // 2. DMS pattern e.g. 6Ã‚Â°12'04.4"S 106Ã‚Â°49'04.4"E
+      const dmsRe = /(\d{1,3})[Ã‚Â°\s]+(\d{1,2})['\u2032\s]+(\d{1,2}(?:\.\d+)?)["\u2033\s]*([NSEW])/gi;
+      const dmsMatches = [...text.matchAll(dmsRe)];
+      if (dmsMatches.length >= 2) {
+        const toDec = (m) => {
+          let v = parseFloat(m[1]) + parseFloat(m[2]) / 60 + parseFloat(m[3]) / 3600;
+          if (m[4].toUpperCase() === 'S' || m[4].toUpperCase() === 'W') v = -v;
+          return v;
+        };
+        const a = toDec(dmsMatches[0]);
+        const b = toDec(dmsMatches[1]);
+        const isFirstLat = /[NS]/i.test(dmsMatches[0][4]);
+        return isFirstLat ? { lat: a, lon: b } : { lat: b, lon: a };
+      }
+
+      // 3. Plain decimal pair: -6.201234, 106.817890 or -6.201234 106.817890
+      const decMatch = text.match(/(-?\d{1,2}\.\d+)\s*[,;\s]\s*(-?\d{1,3}\.\d+)/);
+      if (decMatch) {
+        const lat = parseFloat(decMatch[1]);
+        const lon = parseFloat(decMatch[2]);
+        if (lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180) {
+          return { lat, lon };
+        }
+      }
+      return null;
+    }
+
+    async function pasteFromClipboardToGps() {
+      try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          const txt = await navigator.clipboard.readText();
+          if (txt) {
+            document.getElementById('gpsQuickPasteInput').value = txt;
+            showToast('Teks ditempel. Tekan Terapkan Koordinat.');
+            return;
+          }
+        }
+      } catch {}
+      showToast('Tempel manual (tahan lama -> Tempel) di kotak input di atas.');
+      document.getElementById('gpsQuickPasteInput').focus();
+    }
+
+    function applyQuickPasteCoord() {
+      const raw = document.getElementById('gpsQuickPasteInput').value;
+      const parsed = parseAnyCoordinateString(raw);
+      if (!parsed) {
+        showToast('Format koordinat tidak dikenali. Contoh: -6.201234, 106.817890');
+        return;
+      }
+      const fakePos = {
+        coords: {
+          latitude: parsed.lat,
+          longitude: parsed.lon,
+          altitude: null,
+          accuracy: 5
+        }
+      };
+      document.getElementById('gpsQuickPasteInput').value = '';
+      closeGpsPermissionModal();
+      if (gpsModalTarget === 'waypoint') {
+        saveWaypointFromPosition(fakePos);
+      } else {
+        applyPrimaryGps(fakePos);
+        const accBadge = document.getElementById('gpsAccuracyBadge');
+        accBadge.textContent = `Koordinat Diterapkan (${state.info.gpsCapturedAt})`;
+        accBadge.className = 'badge badge-pass';
+        document.getElementById('gpsStatusMsg').innerHTML =
+          `<span>Koordinat berhasil diterapkan dari input cepat pada ${state.info.gpsCapturedAt}.</span>`;
+        showToast('Koordinat berhasil diterapkan!');
+      }
+    }
+
+    function applyPrimaryGps(pos) {
+      const { latitude, longitude, altitude, accuracy } = pos.coords;
+      state.info.lat = latitude.toFixed(6);
+      state.info.lon = longitude.toFixed(6);
+      if (altitude !== null && !isNaN(altitude)) {
+        state.info.alt = altitude.toFixed(1);
+      }
+      state.info.gpsAccuracy = Math.round(accuracy);
+      state.info.gpsCapturedAt = formatTimeNow();
+
+      document.getElementById('lat').value = state.info.lat;
+      document.getElementById('lon').value = state.info.lon;
+      if (state.info.alt !== '') document.getElementById('alt').value = state.info.alt;
+
+      const accBadge = document.getElementById('gpsAccuracyBadge');
+      accBadge.textContent = `GPS Ã‚Â±${state.info.gpsAccuracy}m (${state.info.gpsCapturedAt})`;
+      accBadge.className = 'badge ' + (accuracy <= 10 ? 'badge-pass' : accuracy <= 25 ? 'badge-warn' : 'badge-fail');
+
+      document.getElementById('gpsStatusMsg').innerHTML =
+        `<span>Terkunci pada ${state.info.gpsCapturedAt} &bull; Akurasi <strong>Ã‚Â±${state.info.gpsAccuracy} m</strong></span>`;
+
+      updateCoordConversions();
+      onFormChange();
+    }
+
+    function gpsErrorText(err) {
+      if (!err) return 'Kesalahan GPS tidak diketahui';
+      if (err.code === 1) {
+        if (!window.isSecureContext || /secure|origin/i.test(err.message || '')) {
+          return 'Browser memblokir GPS pada mode file lokal';
+        }
+        return 'Izin lokasi ditolak';
+      }
+      if (err.code === 2) return 'Sinyal GPS tidak tersedia (coba di ruang terbuka)';
+      if (err.code === 3) return 'Waktu pencarian satelit habis (timeout)';
+      return err.message || 'Kesalahan tidak diketahui';
+    }
+
+    function onCoordInputChange() {
+      state.info.lat = document.getElementById('lat').value.trim();
+      state.info.lon = document.getElementById('lon').value.trim();
+      updateCoordConversions();
+      onFormChange();
+    }
+
+    function saveWaypointFromPosition(pos) {
+      const type = document.getElementById('wpType').value;
+      const customLabel = document.getElementById('wpLabel').value.trim();
+      const label = customLabel || `${type}-${state.waypoints.length + 1}`;
+      state.waypoints.push({
+        id: 'wp_' + Date.now(),
+        type,
+        label,
+        lat: pos.coords.latitude.toFixed(6),
+        lon: pos.coords.longitude.toFixed(6),
+        alt: pos.coords.altitude !== null && !isNaN(pos.coords.altitude) ? pos.coords.altitude.toFixed(1) : '',
+        accuracy: pos.coords.accuracy ? Math.round(pos.coords.accuracy) : null,
+        time: formatTimeNow()
+      });
+      document.getElementById('wpLabel').value = '';
+      renderWaypoints();
+      scheduleDraftSave();
+      updateStatusIndicators();
+      showToast(`Titik ${label} tersimpan!`);
+    }
+
+    /* Waypoints (GCP / Base RTK / Boundary AOI) */
+    function addWaypointFromGps() {
+      if (!navigator.geolocation) {
+        openGpsPermissionModal('waypoint', { code: 0, message: 'GPS tidak didukung browser.' });
+        return;
+      }
+      const type = document.getElementById('wpType').value;
+      const customLabel = document.getElementById('wpLabel').value.trim();
+      const label = customLabel || `${type}-${state.waypoints.length + 1}`;
+
+      showToast('Mengambil koordinat titik ' + label + '...');
+      requestLocationSmart(
+        true,
+        (pos) => saveWaypointFromPosition(pos),
+        (err) => {
+          showToast('Gagal mengambil GPS titik: ' + gpsErrorText(err));
+          openGpsPermissionModal('waypoint', err);
+        }
+      );
+    }
+
+    function addWaypointManual() {
+      const type = document.getElementById('wpType').value;
+      const customLabel = document.getElementById('wpLabel').value.trim();
+      const label = customLabel || `${type}-${state.waypoints.length + 1}`;
+      const defaultLat = state.info.lat || '';
+      const defaultLon = state.info.lon || '';
+      const raw = prompt(`Masukkan Latitude, Longitude untuk ${label}\n(pisahkan dengan koma, contoh: -6.201234, 106.817890):`, defaultLat && defaultLon ? `${defaultLat}, ${defaultLon}` : '');
+      if (!raw) return;
+      const parts = raw.split(',').map(s => s.trim());
+      if (parts.length < 2 || isNaN(parseFloat(parts[0])) || isNaN(parseFloat(parts[1]))) {
+        showToast('Format koordinat tidak valid. Contoh: -6.201234, 106.817890');
+        return;
+      }
+      const alt = prompt('Elevasi / Altitude dalam meter (opsional, boleh kosong):', state.info.alt || '') || '';
+      state.waypoints.push({
+        id: 'wp_' + Date.now(),
+        type,
+        label,
+        lat: parseFloat(parts[0]).toFixed(6),
+        lon: parseFloat(parts[1]).toFixed(6),
+        alt: alt.trim(),
+        accuracy: null,
+        time: formatTimeNow()
+      });
+      document.getElementById('wpLabel').value = '';
+      renderWaypoints();
+      scheduleDraftSave();
+      updateStatusIndicators();
+      showToast(`Titik ${label} ditambahkan.`);
+    }
+
+    function deleteWaypoint(id) {
+      state.waypoints = state.waypoints.filter(w => w.id !== id);
+      renderWaypoints();
+      scheduleDraftSave();
+      updateStatusIndicators();
+    }
+
+    function renderWaypoints() {
+      const el = document.getElementById('wpList');
+      if (!state.waypoints.length) {
+        el.innerHTML = '<div style="font-size:12px; color:var(--text-muted); padding:6px 2px;">Belum ada titik koordinat tambahan (GCP / Base RTK / AOI).</div>';
+      } else {
+        el.innerHTML = state.waypoints.map((w, idx) => `
+          <div class="wp-card">
+            <div style="min-width:0;">
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <span class="badge badge-teal">${escapeHtml(w.type)}</span>
+                <strong style="font-size:13px;">${escapeHtml(w.label)}</strong>
+              </div>
+              <div class="wp-meta">Lat: ${escapeHtml(w.lat)} | Lon: ${escapeHtml(w.lon)}${w.alt ? ' | Alt: ' + escapeHtml(w.alt) + 'm' : ''}${w.accuracy ? ' | Ã‚Â±' + w.accuracy + 'm' : ''}</div>
+              <div class="wp-meta" style="font-size:10.5px;">UTM: ${latLonToUTM(parseFloat(w.lat), parseFloat(w.lon))}</div>
+            </div>
+            <button type="button" class="btn btn-muted btn-sm" style="color:var(--fail);" onclick="deleteWaypoint('${w.id}')">Hapus</button>
+          </div>
+        `).join('');
+      }
+      renderMinimap();
+    }
+
+    function buildSpatialSvg(homeLat, homeLon, waypoints) {
+      const pts = [];
+      const hLat = parseFloat(homeLat);
+      const hLon = parseFloat(homeLon);
+      if (!isNaN(hLat) && !isNaN(hLon)) {
+        pts.push({ label: 'HOME', type: 'HOME', lat: hLat, lon: hLon, color: '#38BDF8' });
+      }
+      const colors = {
+        'GCP': '#FACC15',
+        'Base RTK': '#4ADE80',
+        'Boundary AOI': '#C084FC',
+        'Check Point': '#FB923C',
+        'Landing Point': '#2DD4BF',
+        'Obstacle': '#F87171'
+      };
+      (waypoints || []).forEach(w => {
+        const la = parseFloat(w.lat);
+        const lo = parseFloat(w.lon);
+        if (!isNaN(la) && !isNaN(lo)) {
+          pts.push({ label: w.label, type: w.type, lat: la, lon: lo, color: colors[w.type] || '#E2E8F0' });
+        }
+      });
+
+      if (!pts.length) return { svg: '', scaleText: '' };
+
+      // Convert to local meters relative to center
+      const avgLat = pts.reduce((s, p) => s + p.lat, 0) / pts.length;
+      const avgLon = pts.reduce((s, p) => s + p.lon, 0) / pts.length;
+      const mPerDegLat = 111132.95;
+      const mPerDegLon = 111319.49 * Math.cos(avgLat * Math.PI / 180);
+
+      const xy = pts.map(p => ({
+        ...p,
+        x: (p.lon - avgLon) * mPerDegLon,
+        y: (p.lat - avgLat) * mPerDegLat
+      }));
+
+      let maxAbsX = Math.max(...xy.map(p => Math.abs(p.x)), 15);
+      let maxAbsY = Math.max(...xy.map(p => Math.abs(p.y)), 15);
+      const span = Math.max(maxAbsX * 2.4, maxAbsY * 2.4, 30);
+
+      const W = 500, H = 200;
+      const scale = Math.min((W - 80) / span, (H - 50) / span);
+      const toSx = (x) => W / 2 + x * scale;
+      const toSy = (y) => H / 2 - y * scale;
+
+      // Grid lines
+      let grid = '';
+      for (let gx = 50; gx < W; gx += 50) {
+        grid += `<line x1="${gx}" y1="0" x2="${gx}" y2="${H}" stroke="#1E293B" stroke-width="1"/>`;
+      }
+      for (let gy = 40; gy < H; gy += 40) {
+        grid += `<line x1="0" y1="${gy}" x2="${W}" y2="${gy}" stroke="#1E293B" stroke-width="1"/>`;
+      }
+
+      // Boundary polygon if >= 3 AOI points
+      const aoiPts = xy.filter(p => p.type === 'Boundary AOI');
+      let poly = '';
+      if (aoiPts.length >= 2) {
+        const d = aoiPts.map(p => `${toSx(p.x).toFixed(1)},${toSy(p.y).toFixed(1)}`).join(' ');
+        poly = aoiPts.length >= 3
+          ? `<polygon points="${d}" fill="rgba(192,132,252,0.16)" stroke="#C084FC" stroke-width="1.5" stroke-dasharray="4 3"/>`
+          : `<polyline points="${d}" fill="none" stroke="#C084FC" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+      }
+
+      // Lines from Home to points
+      let links = '';
+      const home = xy.find(p => p.type === 'HOME');
+      if (home) {
+        xy.filter(p => p.type !== 'HOME').forEach(p => {
+          links += `<line x1="${toSx(home.x).toFixed(1)}" y1="${toSy(home.y).toFixed(1)}" x2="${toSx(p.x).toFixed(1)}" y2="${toSy(p.y).toFixed(1)}" stroke="rgba(148,163,184,0.35)" stroke-width="1" stroke-dasharray="2 3"/>`;
+        });
+      }
+
+      // Point markers
+      let markers = '';
+      xy.forEach(p => {
+        const sx = toSx(p.x);
+        const sy = toSy(p.y);
+        if (p.type === 'HOME') {
+          markers += `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="10" fill="rgba(56,189,248,0.22)" stroke="#38BDF8" stroke-width="1.5"/>`;
+          markers += `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="4" fill="#38BDF8"/>`;
+        } else {
+          markers += `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="5" fill="${p.color}" stroke="#0F172A" stroke-width="1.5"/>`;
+        }
+        markers += `<text x="${(sx + 8).toFixed(1)}" y="${(sy + 4).toFixed(1)}" fill="#F8FAFC" font-size="11" font-family="sans-serif" font-weight="700">${escapeHtml(p.label)}</text>`;
+      });
+
+      // North arrow & scale bar
+      const barMeters = Math.max(10, Math.round((80 / scale) / 10) * 10);
+      const barPx = Math.min(120, barMeters * scale);
+      const hud = `
+        <g transform="translate(465, 24)">
+          <polygon points="0,-12 5,4 0,0 -5,4" fill="#38BDF8"/>
+          <text x="0" y="15" text-anchor="middle" fill="#94A3B8" font-size="10" font-weight="800">U</text>
+        </g>
+        <g transform="translate(14, 184)">
+          <line x1="0" y1="0" x2="${barPx.toFixed(1)}" y2="0" stroke="#5EEAD4" stroke-width="2.5"/>
+          <line x1="0" y1="-4" x2="0" y2="4" stroke="#5EEAD4" stroke-width="1.5"/>
+          <line x1="${barPx.toFixed(1)}" y1="-4" x2="${barPx.toFixed(1)}" y2="4" stroke="#5EEAD4" stroke-width="1.5"/>
+          <text x="${(barPx/2).toFixed(1)}" y="-5" text-anchor="middle" fill="#5EEAD4" font-size="10" font-weight="700">${barMeters} m</text>
+        </g>
+      `;
+
+      return {
+        svg: grid + poly + links + markers + hud,
+        scaleText: `${pts.length} titik &bull; Rentang ~${Math.round(span)}m`
+      };
+    }
+
+    function renderMinimap() {
+      const wrap = document.getElementById('minimapWrap');
+      const res = buildSpatialSvg(state.info.lat, state.info.lon, state.waypoints);
+      if (!res.svg) {
+        wrap.style.display = 'none';
+        return;
+      }
+      wrap.style.display = 'block';
+      document.getElementById('minimapSvg').innerHTML = res.svg;
+      document.getElementById('minimapScale').innerHTML = res.scaleText;
+    }
+
+    function exportWaypointsCSV() {
+      const rows = [['Label', 'Tipe', 'Latitude', 'Longitude', 'Elevasi_m', 'Akurasi_m', 'UTM', 'Waktu']];
+      if (state.info.lat && state.info.lon) {
+        rows.push([
+          'HOME_TAKEOFF', 'Home Point', state.info.lat, state.info.lon,
+          state.info.alt || '', state.info.gpsAccuracy || '',
+          latLonToUTM(parseFloat(state.info.lat), parseFloat(state.info.lon)),
+          state.info.gpsCapturedAt || ''
+        ]);
+      }
+      state.waypoints.forEach(w => {
+        rows.push([
+          w.label, w.type, w.lat, w.lon, w.alt || '', w.accuracy || '',
+          latLonToUTM(parseFloat(w.lat), parseFloat(w.lon)), w.time || ''
+        ]);
+      });
+      if (rows.length <= 1) {
+        showToast('Belum ada koordinat GPS untuk diekspor.');
+        return;
+      }
+      const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+      downloadFile(csv, `${state.code}_Koordinat.csv`, 'text/csv;charset=utf-8;');
+      showToast('File CSV koordinat diunduh.');
+    }
+
+    function exportWaypointsKML() {
+      const placemarks = [];
+      if (state.info.lat && state.info.lon) {
+        placemarks.push(`
+    <Placemark>
+      <name>Home Point - ${escapeXml(state.info.missionName || state.code)}</name>
+      <description>Lokasi Take-Off: ${escapeXml(state.info.locationName || '-')}</description>
+      <Point><coordinates>${state.info.lon},${state.info.lat},${state.info.alt || 0}</coordinates></Point>
+    </Placemark>`);
+      }
+      state.waypoints.forEach(w => {
+        placemarks.push(`
+    <Placemark>
+      <name>${escapeXml(w.label)} (${escapeXml(w.type)})</name>
+      <description>Tipe: ${escapeXml(w.type)} | Waktu: ${escapeXml(w.time || '-')}</description>
+      <Point><coordinates>${w.lon},${w.lat},${w.alt || 0}</coordinates></Point>
+    </Placemark>`);
+      });
+      if (!placemarks.length) {
+        showToast('Belum ada koordinat GPS untuk diekspor ke KML.');
+        return;
+      }
+      const kml = `<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>${escapeXml(state.info.missionName || state.code)}</name>
+    <description>Koordinat Misi Pemetaan Drone (${escapeXml(state.info.missionDate)})</description>${placemarks.join('')}
+  </Document>
+</kml>`;
+      downloadFile(kml, `${state.code}_Koordinat.kml`, 'application/vnd.google-earth.kml+xml');
+      showToast('File KML (Google Earth / DJI Pilot) diunduh.');
+    }
+
+    /* ============================================================
+       CHECKLIST RENDERING & EVALUATION
+       ============================================================ */
+    function renderChecklists() {
+      renderPhaseList('preChecklistContainer', PRE_ITEMS);
+      renderPhaseList('postChecklistContainer', POST_ITEMS);
+      updateStatusIndicators();
+    }
+
+    function renderPhaseList(containerId, items) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = items.map((item, idx) => {
+        const cur = state.checks[item.id] || { status: '', note: '' };
+        const cardCls = cur.status === 'PASS' ? 'st-pass' : cur.status === 'FAIL' ? 'st-fail' : cur.status === 'NA' ? 'st-na' : '';
+        const photosHtml = item.supportsPhoto ? renderPhotoModuleHtml(item) : '';
+
+        return `
+          <div class="chk-card ${cardCls}" id="card_${item.id}">
+            <div class="chk-top">
+              <h4 class="chk-title">${idx + 1}. ${escapeHtml(item.title)}</h4>
+              ${item.critical ? '<span class="badge badge-fail">KRITIS</span>' : '<span class="badge badge-neutral">STANDAR</span>'}
+            </div>
+            <p class="chk-desc">${escapeHtml(item.desc)}</p>
+            <div class="chk-btns">
+              <button type="button" class="chk-btn ${cur.status==='PASS'?'active-pass':''}" onclick="setCheckStatus('${item.id}','PASS')">&#10003; LULUS</button>
+              <button type="button" class="chk-btn ${cur.status==='FAIL'?'active-fail':''}" onclick="setCheckStatus('${item.id}','FAIL')">&#10007; GAGAL</button>
+              <button type="button" class="chk-btn ${cur.status==='NA'?'active-na':''}" onclick="setCheckStatus('${item.id}','NA')">N/A</button>
+            </div>
+            <input type="text" class="chk-note" value="${escapeHtml(cur.note || '')}" placeholder="Catatan pemeriksaan (opsional, wajib diisi jika GAGAL)..." oninput="setCheckNote('${item.id}', this.value)" />
+            ${photosHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderPhotoModuleHtml(item) {
+      const list = state.photos[item.id] || [];
+      const presets = (item.photoPresets || []).map(p =>
+        `<button type="button" class="chip" onclick="openCameraModal('${item.id}','${escapeHtml(p)}')">+ ${escapeHtml(p)}</button>`
+      ).join('');
+
+      const thumbs = list.map((ph, i) => `
+        <div class="photo-thumb">
+          <img src="${ph.dataUrl}" alt="${escapeHtml(ph.caption)}" onclick="openLightbox('${item.id}', ${i})" />
+          <div class="photo-thumb-info">
+            <input type="text" class="photo-thumb-cap" value="${escapeHtml(ph.caption)}" placeholder="Keterangan foto..." oninput="updatePhotoCaption('${item.id}', ${i}, this.value)" />
+            <div class="photo-thumb-meta">${escapeHtml(ph.timestamp)}${ph.gps ? '<br/>' + escapeHtml(ph.gps) : ''}</div>
+            <button type="button" class="photo-del-btn" onclick="deletePhoto('${item.id}', ${i})">Hapus Foto</button>
+          </div>
+        </div>
+      `).join('');
+
+      return `
+        <div class="photo-box">
+          <div class="photo-box-head">
+            <div>
+              <strong style="font-size:12.5px; color:var(--primary);">${escapeHtml(item.photoLabel)}</strong>
+              <div style="font-size:11px; color:var(--text-muted);">Otomatis stempel waktu &amp; koordinat GPS secara offline. (${list.length} foto)</div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm" onclick="openCameraModal('${item.id}','')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                Kamera Live
+              </button>
+              <label class="btn btn-outline btn-sm" style="margin:0;">
+                Kamera HP
+                <input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleDirectNativePhoto(event, '${item.id}')" />
+              </label>
+            </div>
+          </div>
+          <div class="chip-row">${presets}</div>
+          ${list.length ? `<div class="photo-grid">${thumbs}</div>` : ''}
+        </div>
+      `;
+    }
+
+    function setCheckStatus(id, status) {
+      if (!state.checks[id]) state.checks[id] = { status: '', note: '' };
+      state.checks[id].status = (state.checks[id].status === status) ? '' : status;
+      renderChecklists();
+      scheduleDraftSave();
+    }
+
+    function setCheckNote(id, note) {
+      if (!state.checks[id]) state.checks[id] = { status: '', note: '' };
+      state.checks[id].note = note;
+      scheduleDraftSave();
+    }
+
+    function markAllPhase(phase, status) {
+      const items = phase === 'pre' ? PRE_ITEMS : POST_ITEMS;
+      items.forEach(item => {
+        if (!state.checks[item.id]) state.checks[item.id] = { status: '', note: '' };
+        state.checks[item.id].status = status;
+      });
+      renderChecklists();
+      scheduleDraftSave();
+      showToast(`Semua item ${phase === 'pre' ? 'Pre-Flight' : 'Post-Flight'} ditandai LULUS.`);
+    }
+
+    /* ============================================================
+       REAL-TIME CAMERA & IMAGE WATERMARK ENGINE
+       ============================================================ */
+    let activePhotoBucket = 'pre_fisik';
+    let camStream = null;
+    let camFacing = 'environment';
+    let camHudTimer = null;
+
+    function getPhotoBucketMeta(bucketId) {
+      const found = [...PRE_ITEMS, ...POST_ITEMS].find(i => i.id === bucketId);
+      if (found) {
+        return {
+          modalTitle: found.photoLabel || found.title,
+          defaultCaption: (found.photoPresets && found.photoPresets[0]) || found.title
+        };
+      }
+      return { modalTitle: 'Foto Real-Time Lapangan', defaultCaption: 'Foto Lapangan' };
+    }
+
+    function countAllPhotos(rep) {
+      if (!rep || !rep.photos) return 0;
+      return Object.values(rep.photos).reduce((sum, arr) => sum + (Array.isArray(arr) ? arr.length : 0), 0);
+    }
+
+    async function openCameraModal(bucketId, presetCaption) {
+      activePhotoBucket = bucketId;
+      const meta = getPhotoBucketMeta(bucketId);
+      document.getElementById('camModalTitle').textContent = meta.modalTitle;
+      document.getElementById('camCaptionInput').value = presetCaption || '';
+      document.getElementById('camCaptionInput').placeholder = `Keterangan foto (misal: ${meta.defaultCaption})`;
+      document.getElementById('camErrorFallback').style.display = 'none';
+      document.getElementById('cameraModal').classList.add('open');
+
+      updateCamHud();
+      clearInterval(camHudTimer);
+      camHudTimer = setInterval(updateCamHud, 1000);
+      await startCameraStream();
+    }
+
+    async function startCameraStream() {
+      stopCameraStream();
+      const video = document.getElementById('camVideo');
+      const errBox = document.getElementById('camErrorFallback');
+      const shutter = document.getElementById('btnShutter');
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        errBox.style.display = 'block';
+        shutter.disabled = true;
+        return;
+      }
+
+      try {
+        camStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: camFacing }, width: { ideal: 1280 }, height: { ideal: 960 } },
+          audio: false
+        });
+        video.srcObject = camStream;
+        shutter.disabled = false;
+        errBox.style.display = 'none';
+      } catch (err) {
+        errBox.style.display = 'block';
+        shutter.disabled = true;
+      }
+    }
+
+    function stopCameraStream() {
+      if (camStream) {
+        camStream.getTracks().forEach(t => t.stop());
+        camStream = null;
+      }
+    }
+
+    function closeCameraModal() {
+      stopCameraStream();
+      clearInterval(camHudTimer);
+      document.getElementById('cameraModal').classList.remove('open');
+    }
+
+    async function flipCamera() {
+      camFacing = camFacing === 'environment' ? 'user' : 'environment';
+      await startCameraStream();
+    }
+
+    function getCurrentStampMeta() {
+      const now = new Date();
+      const timestamp = now.toLocaleString('id-ID', {
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', second: '2-digit'
+      });
+      const hasGps = state.info.lat && state.info.lon;
+      const gps = hasGps
+        ? `${state.info.lat}, ${state.info.lon}${state.info.alt ? ' | Alt ' + state.info.alt + 'm' : ''}`
+        : 'GPS belum dikunci';
+      return { timestamp, gps };
+    }
+
+    function updateCamHud() {
+      const { timestamp, gps } = getCurrentStampMeta();
+      const mission = state.info.missionName || state.code;
+      document.getElementById('camHud').innerHTML =
+        `<strong>${escapeHtml(mission)}</strong><br/>${escapeHtml(timestamp)} &bull; ${escapeHtml(gps)}`;
+    }
+
+    function captureLivePhoto() {
+      const video = document.getElementById('camVideo');
+      if (!video.videoWidth || !video.videoHeight) {
+        showToast('Kamera belum siap.');
+        return;
+      }
+      const caption = document.getElementById('camCaptionInput').value.trim() ||
+        getPhotoBucketMeta(activePhotoBucket).defaultCaption;
+      const useWatermark = document.getElementById('camWatermarkToggle').checked;
+      const dataUrl = renderSourceToDataUrl(video, video.videoWidth, video.videoHeight, useWatermark, caption);
+      saveCapturedPhoto(activePhotoBucket, dataUrl, caption);
+      closeCameraModal();
+    }
+
+    function handleNativePhotoInput(e) {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      const caption = document.getElementById('camCaptionInput').value.trim() ||
+        getPhotoBucketMeta(activePhotoBucket).defaultCaption;
+      const useWatermark = document.getElementById('camWatermarkToggle').checked;
+      processFileToPhoto(file, activePhotoBucket, caption, useWatermark, () => closeCameraModal());
+    }
+
+    function handleDirectNativePhoto(e, bucketId) {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      const caption = getPhotoBucketMeta(bucketId).defaultCaption;
+      processFileToPhoto(file, bucketId, caption, true);
+    }
+
+    function processFileToPhoto(file, bucketId, caption, useWatermark, onDone) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const dataUrl = renderSourceToDataUrl(img, img.width, img.height, useWatermark, caption);
+          saveCapturedPhoto(bucketId, dataUrl, caption);
+          if (onDone) onDone();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderSourceToDataUrl(source, srcW, srcH, useWatermark, caption) {
+      const MAX_DIM = 1200;
+      let w = srcW, h = srcH;
+      if (w > MAX_DIM || h > MAX_DIM) {
+        const ratio = Math.min(MAX_DIM / w, MAX_DIM / h);
+        w = Math.round(w * ratio);
+        h = Math.round(h * ratio);
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(source, 0, 0, w, h);
+
+      if (useWatermark) {
+        const { timestamp, gps } = getCurrentStampMeta();
+        const mission = state.info.missionName || state.code;
+        const loc = state.info.locationName || '-';
+        const barH = Math.max(58, Math.round(h * 0.11));
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.76)';
+        ctx.fillRect(0, h - barH, w, barH);
+
+        const fontSize = Math.max(13, Math.round(w * 0.019));
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `bold ${fontSize}px sans-serif`;
+        ctx.fillText(`${caption} | ${mission}`, 14, h - barH + fontSize + 6);
+
+        ctx.fillStyle = '#5EEAD4';
+        ctx.font = `${Math.max(11, fontSize - 2)}px monospace`;
+        ctx.fillText(`${timestamp}  |  GPS: ${gps}  |  Lokasi: ${loc}`, 14, h - 12);
+      }
+
+      return canvas.toDataURL('image/jpeg', 0.78);
+    }
+
+    function saveCapturedPhoto(bucketId, dataUrl, caption) {
+      if (!state.photos[bucketId]) state.photos[bucketId] = [];
+      const { timestamp, gps } = getCurrentStampMeta();
+      state.photos[bucketId].push({
+        id: 'ph_' + Date.now(),
+        dataUrl,
+        caption,
+        timestamp,
+        gps
+      });
+      renderChecklists();
+      scheduleDraftSave();
+      showToast('Foto real-time tersimpan!');
+    }
+
+    function updatePhotoCaption(bucketId, idx, val) {
+      if (state.photos[bucketId] && state.photos[bucketId][idx]) {
+        state.photos[bucketId][idx].caption = val;
+        scheduleDraftSave();
+      }
+    }
+
+    function deletePhoto(bucketId, idx) {
+      if (!confirm('Hapus foto ini?')) return;
+      state.photos[bucketId].splice(idx, 1);
+      renderChecklists();
+      scheduleDraftSave();
+    }
+
+    function openLightbox(bucketId, idx) {
+      const ph = state.photos[bucketId] && state.photos[bucketId][idx];
+      if (!ph) return;
+      document.getElementById('lightboxTitle').textContent = ph.caption || 'Foto Lapangan';
+      document.getElementById('lightboxImg').src = ph.dataUrl;
+      document.getElementById('lightboxMeta').textContent = `Diambil: ${ph.timestamp} | GPS: ${ph.gps}`;
+      document.getElementById('lightboxModal').classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.remove('open');
+    }
+
+    /* ============================================================
+       DIGITAL SIGNATURE PADS
+       ============================================================ */
+    const sigPads = {};
+
+    function initSignaturePad(key, canvasId) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext('2d');
+      let drawing = false;
+      let hasStroke = false;
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width) return;
+        const prevData = state.signatures[key];
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 2.4;
+        ctx.strokeStyle = '#0F172A';
+        if (prevData) {
+          const img = new Image();
+          img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+          img.src = prevData;
+          hasStroke = true;
+        }
+      }
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const pt = e.touches ? e.touches[0] : e;
+        return { x: pt.clientX - rect.left, y: pt.clientY - rect.top };
+      }
+
+      function start(e) {
+        e.preventDefault();
+        drawing = true;
+        hasStroke = true;
+        const p = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      }
+      function move(e) {
+        if (!drawing) return;
+        e.preventDefault();
+        const p = getPos(e);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      }
+      function end() {
+        if (!drawing) return;
+        drawing = false;
+        if (hasStroke) {
+          state.signatures[key] = canvas.toDataURL('image/png');
+          scheduleDraftSave();
+        }
+      }
+
+      canvas.addEventListener('mousedown', start);
+      canvas.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', end);
+      canvas.addEventListener('touchstart', start, { passive: false });
+      canvas.addEventListener('touchmove', move, { passive: false });
+      canvas.addEventListener('touchend', end);
+
+      sigPads[key] = {
+        resize,
+        clear() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          hasStroke = false;
+          state.signatures[key] = '';
+          scheduleDraftSave();
+        }
+      };
+      resize();
+    }
+
+    function clearSig(key) {
+      if (sigPads[key]) sigPads[key].clear();
+    }
+
+    /* ============================================================
+       FORM SYNC, STATUS COMPUTATION & WEATHER / BATTERY HELPERS
+       ============================================================ */
+    const INFO_FIELDS = [
+      'pilotName','observerName','missionName','missionType','missionDate','pilotCert','projectClient',
+      'planAltitude','planGsd','planOverlap','planArea','locationName','lat','lon','alt',
+      'droneModel','droneSerial','batteryId','batteryStart','rcBatteryStart','payloadSensor','rtkMode',
+      'weatherCondition','terrainCondition','windSpeed','temperature','visibility','obstacles'
+    ];
+    const TRACK_FIELDS = [
+      'trackLength','trackUnit','trackLines','trackSpeed','trackEstDuration','trackBatteries','trackNotes'
+    ];
+    const POST_FIELDS = [
+      'takeoffTime','landingTime','flightDuration','batteryEnd','rcBatteryEnd',
+      'photosCaptured','incidentStatus','missionResult','incidentNotes'
+    ];
+
+    function syncInputsToState() {
+      INFO_FIELDS.forEach(f => {
+        const el = document.getElementById(f);
+        if (el) state.info[f] = el.value;
+      });
+      if (!state.trackPlan) state.trackPlan = createBlankState().trackPlan;
+      TRACK_FIELDS.forEach(f => {
+        const el = document.getElementById(f);
+        if (el) state.trackPlan[f] = el.value;
+      });
+      POST_FIELDS.forEach(f => {
+        const el = document.getElementById(f);
+        if (el) state.postMeta[f] = el.value;
+      });
+      state.updatedAt = new Date().toISOString();
+    }
+
+    function populateInputsFromState() {
+      document.getElementById('reportCodeBadge').textContent = state.code;
+      INFO_FIELDS.forEach(f => {
+        const el = document.getElementById(f);
+        if (el) el.value = state.info[f] ?? '';
+      });
+      if (!state.trackPlan) state.trackPlan = createBlankState().trackPlan;
+      TRACK_FIELDS.forEach(f => {
+        const el = document.getElementById(f);
+        if (el) el.value = state.trackPlan[f] ?? (f === 'trackUnit' ? 'm' : '');
+      });
+      POST_FIELDS.forEach(f => {
+        const el = document.getElementById(f);
+        if (el) el.value = state.postMeta[f] ?? '';
+      });
+
+      const accBadge = document.getElementById('gpsAccuracyBadge');
+      if (state.info.lat && state.info.lon) {
+        accBadge.textContent = state.info.gpsAccuracy ? `GPS Ã‚Â±${state.info.gpsAccuracy}m` : 'Koordinat Terisi';
+        accBadge.className = 'badge badge-pass';
+      } else {
+        accBadge.textContent = 'GPS Belum Diambil';
+        accBadge.className = 'badge badge-teal';
+      }
+
+      updateCoordConversions();
+      renderWaypoints();
+      updateWeatherBadge();
+      updateTrackSummary(false);
+      updateBatterySummary();
+      renderChecklists();
+      setTimeout(() => {
+        if (sigPads.pilot) sigPads.pilot.resize();
+        if (sigPads.observer) sigPads.observer.resize();
+      }, 60);
+    }
+
+    /* ============================================================
+       LAPORAN PANJANG LINTASAN (PRE-FLIGHT) HELPERS
+       ============================================================ */
+    function getTrackMeters(trackPlan) {
+      if (!trackPlan) return 0;
+      const val = parseFloat(trackPlan.trackLength);
+      if (isNaN(val) || val <= 0) return 0;
+      return trackPlan.trackUnit === 'km' ? val * 1000 : val;
+    }
+
+    function formatTrackLengthText(trackPlan) {
+      const m = getTrackMeters(trackPlan);
+      if (!m) return '-';
+      const km = m / 1000;
+      return `${Math.round(m).toLocaleString('id-ID')} m (${km.toFixed(2)} km)`;
+    }
+
+    function updateTrackSummary(autoCalcTime) {
+      const val = parseFloat(document.getElementById('trackLength')?.value);
+      const unit = document.getElementById('trackUnit')?.value || 'm';
+      const speed = parseFloat(document.getElementById('trackSpeed')?.value);
+      const estEl = document.getElementById('trackEstDuration');
+      const totalEl = document.getElementById('trackTotalDisplay');
+      const estDisp = document.getElementById('trackEstDisplay');
+      const hintEl = document.getElementById('trackHintDisplay');
+
+      if (!isNaN(val) && val > 0) {
+        const meters = unit === 'km' ? val * 1000 : val;
+        const km = meters / 1000;
+        totalEl.textContent = `Total Panjang Lintasan: ${Math.round(meters).toLocaleString('id-ID')} m (${km.toFixed(2)} km)`;
+
+        if (autoCalcTime && !isNaN(speed) && speed > 0 && estEl) {
+          const mins = (meters / speed) / 60;
+          estEl.value = mins.toFixed(1);
+        }
+        const estVal = parseFloat(estEl?.value);
+        if (!isNaN(estVal) && estVal > 0) {
+          estDisp.textContent = `Estimasi Durasi: ~${estVal.toFixed(1)} menit`;
+          if (estVal > 22) {
+            hintEl.innerHTML = '<strong style="color:var(--warn);">Perhatian: Estimasi waktu lintasan > 22 menit.</strong> Siapkan baterai cadangan & rencanakan titik ganti baterai (multi-sortie).';
+          } else {
+            hintEl.textContent = 'Panjang lintasan & estimasi durasi berada dalam rentang aman 1 siklus baterai.';
+          }
+        } else {
+          estDisp.textContent = 'Estimasi Durasi: -';
+          hintEl.textContent = 'Isi kecepatan terbang (m/s) untuk menghitung estimasi durasi lintasan secara otomatis.';
+        }
+      } else {
+        totalEl.textContent = 'Total Panjang Lintasan: -';
+        estDisp.textContent = 'Estimasi Durasi: -';
+        hintEl.textContent = 'Masukkan panjang lintasan dari aplikasi mapping (DJI Pilot / Mission Planner) atau klik "Hitung dari Titik GPS".';
+      }
+    }
+
+    function haversineMeters(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const toRad = (d) => d * Math.PI / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function calcTrackLengthFromGps() {
+      const pts = [];
+      const hLat = parseFloat(state.info.lat);
+      const hLon = parseFloat(state.info.lon);
+      if (!isNaN(hLat) && !isNaN(hLon)) pts.push({ lat: hLat, lon: hLon });
+      (state.waypoints || []).forEach(w => {
+        const la = parseFloat(w.lat);
+        const lo = parseFloat(w.lon);
+        if (!isNaN(la) && !isNaN(lo)) pts.push({ lat: la, lon: lo });
+      });
+      if (pts.length < 2) {
+        showToast('Minimal dibutuhkan 2 titik koordinat GPS (Home Point + Titik Tambahan di Tab 1).');
+        return;
+      }
+      let totalM = 0;
+      for (let i = 1; i < pts.length; i++) {
+        totalM += haversineMeters(pts[i - 1].lat, pts[i - 1].lon, pts[i].lat, pts[i].lon);
+      }
+      if (totalM >= 1000) {
+        document.getElementById('trackUnit').value = 'km';
+        document.getElementById('trackLength').value = (totalM / 1000).toFixed(2);
+      } else {
+        document.getElementById('trackUnit').value = 'm';
+        document.getElementById('trackLength').value = Math.round(totalM);
+      }
+      updateTrackSummary(true);
+      onFormChange();
+      showToast(`Panjang lintasan dihitung dari ${pts.length} titik GPS: ${Math.round(totalM)} m`);
+    }
+
+    function onFormChange() {
+      syncInputsToState();
+      updateStatusIndicators();
+      scheduleDraftSave();
+    }
+
+    function setVal(id, val) {
+      document.getElementById(id).value = val;
+      onFormChange();
+    }
+
+    function updateWeatherBadge() {
+      const cond = document.getElementById('weatherCondition').value;
+      const wind = parseFloat(document.getElementById('windSpeed').value);
+      const badge = document.getElementById('weatherRiskBadge');
+
+      if (cond.includes('Hujan') || (!isNaN(wind) && wind > 10.7)) {
+        badge.textContent = 'BAHAYA / TUNDA TERBANG';
+        badge.className = 'badge badge-fail';
+      } else if (cond.includes('Gerimis') || cond.includes('Berkabut') || (!isNaN(wind) && wind >= 8)) {
+        badge.textContent = 'WASPADA CUACA / ANGIN';
+        badge.className = 'badge badge-warn';
+      } else if (!isNaN(wind)) {
+        badge.textContent = `AMAN (Angin ${wind} m/s)`;
+        badge.className = 'badge badge-pass';
+      } else {
+        badge.textContent = cond;
+        badge.className = 'badge badge-info';
+      }
+    }
+
+    function updateBatterySummary() {
+      const start = parseFloat(document.getElementById('batteryStart').value);
+      const end = parseFloat(document.getElementById('batteryEnd').value);
+      const txt = document.getElementById('battStartEndTxt');
+      const usedEl = document.getElementById('battUsedTxt');
+      const bar = document.getElementById('battFillBar');
+      const hint = document.getElementById('battHintTxt');
+
+      txt.innerHTML = `${isNaN(start) ? '-' : start}% &rarr; ${isNaN(end) ? '-' : end}%`;
+      if (!isNaN(start) && !isNaN(end)) {
+        const used = Math.max(0, start - end);
+        usedEl.textContent = `Terpakai: ${used}%`;
+        bar.style.width = `${Math.max(0, Math.min(100, end))}%`;
+        if (end < 20) {
+          bar.style.background = 'var(--fail)';
+          hint.innerHTML = '<strong style="color:var(--fail);">Peringatan: Sisa baterai di bawah 20%!</strong> Periksa sel baterai & biarkan dingin sebelum diisi ulang.';
+        } else if (end < 30) {
+          bar.style.background = 'var(--warn)';
+          hint.textContent = 'Batas mendarat mendekati minimum (20-30%). Catat ke log siklus baterai.';
+        } else {
+          bar.style.background = 'var(--pass)';
+          hint.textContent = 'Sisa baterai mendarat dalam batas aman.';
+        }
+      } else {
+        usedEl.textContent = 'Terpakai: - %';
+        bar.style.width = !isNaN(start) ? `${Math.min(100, start)}%` : '0%';
+        bar.style.background = 'var(--teal)';
+        hint.textContent = 'Isi persentase baterai awal (Tab Info) dan baterai akhir setelah mendarat.';
+      }
+    }
+
+    function stampLandingNow() {
+      const now = new Date();
+      const t = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+      document.getElementById('landingTime').value = t;
+      calcDuration();
+      onFormChange();
+      showToast('Waktu landing dicatat: ' + t);
+    }
+
+    function calcDuration() {
+      const t1 = document.getElementById('takeoffTime').value;
+      const t2 = document.getElementById('landingTime').value;
+      if (!t1 || !t2) return;
+      const [h1, m1] = t1.split(':').map(Number);
+      const [h2, m2] = t2.split(':').map(Number);
+      let diff = (h2 * 60 + m2) - (h1 * 60 + m1);
+      if (diff < 0) diff += 24 * 60;
+      document.getElementById('flightDuration').value = diff;
+    }
+
+    function evaluateReportStatus(rep) {
+      const preFailedCrit = PRE_ITEMS.filter(i => i.critical && rep.checks[i.id]?.status === 'FAIL').length;
+      const preCheckedCrit = PRE_ITEMS.filter(i => i.critical && rep.checks[i.id]?.status === 'PASS').length;
+      const preTotalCrit = PRE_ITEMS.filter(i => i.critical).length;
+      const postFailed = POST_ITEMS.filter(i => rep.checks[i.id]?.status === 'FAIL').length;
+      const postDone = POST_ITEMS.filter(i => rep.checks[i.id]?.status).length;
+      const hasIncident = rep.postMeta.incidentStatus && !rep.postMeta.incidentStatus.startsWith('Nihil');
+
+      if (preFailedCrit > 0) return { code: 'NO_GO', label: 'TIDAK LAYAK TERBANG (NO-GO)', badge: 'badge-fail' };
+      if (postFailed > 0 || hasIncident) return { code: 'WARN', label: 'SELESAI DENGAN CATATAN', badge: 'badge-warn' };
+      if (preCheckedCrit === preTotalCrit && postDone === POST_ITEMS.length) return { code: 'DONE', label: 'MISI SELESAI & LULUS', badge: 'badge-pass' };
+      if (preCheckedCrit === preTotalCrit) return { code: 'GO', label: 'SIAP TERBANG (GO)', badge: 'badge-pass' };
+      return { code: 'DRAFT', label: 'DRAFT / BELUM LENGKAP', badge: 'badge-warn' };
+    }
+
+    function updateStatusIndicators() {
+      // Info completion %
+      const reqInfo = ['pilotName','missionName','locationName','droneModel','droneSerial','batteryId','batteryStart','windSpeed'];
+      const filledInfo = reqInfo.filter(k => String(state.info[k] || '').trim() !== '').length + (state.info.lat && state.info.lon ? 1 : 0);
+      const infoPct = Math.round((filledInfo / (reqInfo.length + 1)) * 100);
+      document.getElementById('pill-info').textContent = infoPct + '%';
+
+      // Pre-flight counts
+      const preDone = PRE_ITEMS.filter(i => state.checks[i.id]?.status).length;
+      document.getElementById('pill-pre').textContent = `${preDone}/${PRE_ITEMS.length}`;
+      document.getElementById('preProgressText').textContent = `${preDone} dari ${PRE_ITEMS.length} item diperiksa`;
+
+      // Post-flight counts
+      const postDone = POST_ITEMS.filter(i => state.checks[i.id]?.status).length;
+      document.getElementById('pill-post').textContent = `${postDone}/${POST_ITEMS.length}`;
+      document.getElementById('postProgressText').textContent = `${postDone} dari ${POST_ITEMS.length} item diperiksa`;
+
+      // Pre-flight readiness banner
+      const preFailedCrit = PRE_ITEMS.filter(i => i.critical && state.checks[i.id]?.status === 'FAIL');
+      const preUncheckedCrit = PRE_ITEMS.filter(i => i.critical && !state.checks[i.id]?.status);
+      const preFisikCount = (state.photos.pre_fisik || []).length;
+      const preRemoteCount = (state.photos.pre_bat_drone || []).length + (state.photos.pre_telemetri || []).length + (state.photos.pre_lintasan || []).length;
+      const hasPrePhoto = preFisikCount > 0;
+      const banner = document.getElementById('preReadinessBanner');
+      const bTitle = document.getElementById('preReadinessTitle');
+      const bDesc = document.getElementById('preReadinessDesc');
+
+      if (preFailedCrit.length > 0) {
+        banner.className = 'alert-box alert-fail';
+        bTitle.textContent = `TIDAK LAYAK TERBANG (NO-GO) Ã¢â‚¬â€ ${preFailedCrit.length} Item Kritis GAGAL`;
+        bDesc.textContent = 'Gagal pada: ' + preFailedCrit.map(i => i.title).join(', ') + '. Perbaiki sebelum lepas landas!';
+      } else if (preUncheckedCrit.length === 0) {
+        if (!hasPrePhoto) {
+          banner.className = 'alert-box alert-warn';
+          bTitle.textContent = 'Item Kritis Lulus Ã¢â‚¬â€ Foto Real-Time Fisik Drone Belum Diambil';
+          bDesc.textContent = 'Disarankan mengambil minimal 1 foto fisik drone (#1) dan tampilan layar remote/cell baterai (#3/#5) sebelum lepas landas.';
+        } else {
+          banner.className = 'alert-box alert-pass';
+          bTitle.textContent = 'SIAP TERBANG (GO) Ã¢â‚¬â€ Semua Item Kritis Lulus';
+          bDesc.textContent = `Pemeriksaan Pre-Flight lulus (${preFisikCount} foto fisik drone, ${preRemoteCount} foto layar remote).`;
+        }
+      } else {
+        banner.className = 'alert-box alert-warn';
+        bTitle.textContent = `Pemeriksaan Pre-Flight Belum Lengkap (${preUncheckedCrit.length} item kritis tersisa)`;
+        bDesc.textContent = hasPrePhoto
+          ? `Terekam ${preFisikCount} foto fisik drone & ${preRemoteCount} foto layar remote. Selesaikan semua item kritis.`
+          : 'Periksa semua item kritis serta ambil foto fisik drone & tampilan remote (info cell baterai/telemetri) sebelum lepas landas.';
+      }
+
+      // Bottom summary
+      const ev = evaluateReportStatus(state);
+      document.getElementById('bottomSummaryStatus').textContent = 'Status: ' + ev.label;
+      const totalPhotos = countAllPhotos(state);
+      const totalPts = (state.info.lat && state.info.lon ? 1 : 0) + state.waypoints.length;
+      document.getElementById('bottomPhotoCount').textContent = `${totalPhotos} foto real-time Ã¢â‚¬Â¢ ${totalPts} titik GPS`;
+    }
+
+    /* ============================================================
+       TAB SWITCHING, DRAFT AUTOSAVE & REPORT PERSISTENCE
+       ============================================================ */
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      document.getElementById(tabId).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (tabId === 'tab-post') {
+        setTimeout(() => {
+          if (sigPads.pilot) sigPads.pilot.resize();
+          if (sigPads.observer) sigPads.observer.resize();
+        }, 50);
+      } else if (tabId === 'tab-history') {
+        loadHistory();
+        if (syncConfig.enabled && navigator.onLine) {
+          syncNow(true);
+        }
+      }
+    }
+
+    function scheduleDraftSave() {
+      clearTimeout(draftTimer);
+      document.getElementById('draftStatus').textContent = 'Menyimpan draft...';
+      draftTimer = setTimeout(async () => {
+        try {
+          await dbPut(STORE_META, { key: 'active_draft', data: state });
+          document.getElementById('draftStatus').textContent = 'Draft tersimpan ' + formatTimeNow();
+        } catch {
+          document.getElementById('draftStatus').textContent = 'Draft lokal aktif';
+        }
+      }, 450);
+    }
+
+    async function saveReport() {
+      syncInputsToState();
+      if (!state.info.pilotName.trim() || !state.info.missionName.trim()) {
+        showToast('Mohon isi minimal Nama Pilot & Nama Misi terlebih dahulu.');
+        switchTab('tab-info');
+        return;
+      }
+      state.updatedAt = new Date().toISOString();
+      state.syncStatus = syncConfig.enabled ? 'pending' : 'local';
+      await dbPut(STORE_REPORTS, JSON.parse(JSON.stringify(state)));
+      await dbPut(STORE_META, { key: 'active_draft', data: state });
+      await loadHistory();
+
+      if (syncConfig.enabled && navigator.onLine) {
+        showToast(`Laporan ${state.code} disimpan lokal & menyinkronkan ke Cloud...`);
+        await pushSingleReportToCloud(state);
+        await loadHistory();
+      } else if (syncConfig.enabled) {
+        showToast(`Laporan ${state.code} tersimpan offline (otomatis sync saat ada sinyal).`);
+      } else {
+        showToast(`Laporan ${state.code} tersimpan ke Riwayat Offline!`);
+      }
+      updateSyncBannerUI();
+    }
+
+    function newFormConfirm() {
+      if (!confirm('Buat formulir baru? Pastikan laporan saat ini sudah disimpan ke Riwayat jika diperlukan.')) return;
+      state = createBlankState();
+      populateInputsFromState();
+      scheduleDraftSave();
+      switchTab('tab-info');
+      showToast('Formulir baru siap diisi.');
+    }
+
+    async function loadHistory() {
+      savedReports = (await dbGetAllReports()).sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+      document.getElementById('pill-history').textContent = savedReports.length;
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const q = (document.getElementById('historySearch')?.value || '').toLowerCase().trim();
+      const filtered = savedReports.filter(r => {
+        if (!q) return true;
+        const hay = `${r.code} ${r.info.missionName} ${r.info.pilotName} ${r.info.locationName} ${r.info.droneModel}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      // Metrics
+      document.getElementById('statTotal').textContent = savedReports.length;
+      let readyCnt = 0, totalTrackM = 0, totalMin = 0;
+      savedReports.forEach(r => {
+        const ev = evaluateReportStatus(r);
+        if (ev.code === 'DONE' || ev.code === 'GO') readyCnt++;
+        totalTrackM += getTrackMeters(r.trackPlan);
+        totalMin += parseInt(r.postMeta?.flightDuration || '0', 10) || 0;
+      });
+      document.getElementById('statReady').textContent = readyCnt;
+      document.getElementById('statTrackKm').textContent = (totalTrackM / 1000).toFixed(1) + ' km';
+      document.getElementById('statMinutes').textContent = totalMin;
+
+      const box = document.getElementById('historyListContainer');
+      if (!filtered.length) {
+        box.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted); padding:28px;">
+          Belum ada laporan tersimpan${q ? ' yang cocok dengan pencarian' : ''}. Tekan tombol <strong>Simpan</strong> setelah mengisi form.
+        </div>`;
+        return;
+      }
+
+      box.innerHTML = filtered.map(r => {
+        const ev = evaluateReportStatus(r);
+        const phCount = countAllPhotos(r);
+        const ptCount = (r.info.lat && r.info.lon ? 1 : 0) + (r.waypoints?.length || 0);
+        const trackTxt = formatTrackLengthText(r.trackPlan);
+        const syncTag = r.syncStatus === 'synced'
+          ? '<span class="badge badge-teal">Tersinkron</span>'
+          : (syncConfig.enabled ? '<span class="badge badge-warn">Menunggu Sync</span>' : '');
+        return `
+          <div class="log-item">
+            <div class="log-head">
+              <div>
+                <div class="log-title">${escapeHtml(r.info.missionName || '(Tanpa Nama Misi)')}</div>
+                <div class="log-sub">${escapeHtml(r.code)} &bull; ${escapeHtml(r.info.missionDate || '-')} &bull; Pilot: <strong>${escapeHtml(r.info.pilotName || '-')}</strong></div>
+              </div>
+              <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
+                <span class="badge ${ev.badge}">${ev.label}</span>
+                ${syncTag}
+              </div>
+            </div>
+            <div class="log-sub" style="margin-bottom:8px;">
+              Lokasi: ${escapeHtml(r.info.locationName || '-')} &bull; Drone: ${escapeHtml(r.info.droneModel || '-')} &bull; Baterai: ${escapeHtml(r.info.batteryStart || '-')}% &rarr; ${escapeHtml(r.postMeta?.batteryEnd || '-')}%<br/>
+              Panjang Lintasan: <strong>${escapeHtml(trackTxt)}</strong> &bull; Foto: <strong>${phCount}</strong> &bull; GPS: <strong>${ptCount}</strong> &bull; Durasi: <strong>${escapeHtml(r.postMeta?.flightDuration || '-')} mnt</strong>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-soft btn-sm" onclick="editReport('${r.id}')">Buka / Edit</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="printSavedReport('${r.id}')">Cetak / PDF</button>
+              <button type="button" class="btn btn-muted btn-sm" style="color:var(--fail);" onclick="removeSavedReport('${r.id}')">Hapus</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      updateSyncBannerUI();
+    }
+
+    async function editReport(id) {
+      const rep = savedReports.find(r => r.id === id);
+      if (!rep) return;
+      state = JSON.parse(JSON.stringify(rep));
+      populateInputsFromState();
+      scheduleDraftSave();
+      switchTab('tab-info');
+      showToast(`Laporan ${rep.code} dimuat.`);
+    }
+
+    async function removeSavedReport(id) {
+      if (!confirm('Hapus laporan ini secara permanen (termasuk dari Cloud Sync jika terhubung)?')) return;
+      await dbDeleteReport(id);
+      if (syncConfig.enabled && navigator.onLine) {
+        await deleteReportFromCloud(id);
+      }
+      await loadHistory();
+      showToast('Laporan dihapus.');
+    }
+
+    /* ============================================================
+       CLOUD SYNC ENGINE (OFFLINE-FIRST, CROSS-DEVICE RIWAYAT)
+       ============================================================ */
+    let syncConfig = {
+      enabled: false,
+      provider: 'firebase', // 'firebase' | 'gas'
+      url: '',
+      room: 'tim-mapping-1',
+      secret: '',
+      lastSyncAt: ''
+    };
+    let isSyncRunning = false;
+
+    async function loadSyncConfig() {
+      const saved = await dbGet(STORE_META, 'sync_config');
+      if (saved && saved.data) {
+        syncConfig = Object.assign(syncConfig, saved.data);
+      }
+      // Check URL hash auto-config (#sync=...)
+      if (window.location.hash && window.location.hash.startsWith('#sync=')) {
+        try {
+          const b64 = decodeURIComponent(window.location.hash.slice(6));
+          const decoded = JSON.parse(atob(b64));
+          if (decoded && decoded.url && decoded.room) {
+            syncConfig = Object.assign(syncConfig, {
+              enabled: true,
+              provider: decoded.provider || 'firebase',
+              url: decoded.url,
+              room: decoded.room,
+              secret: decoded.secret || ''
+            });
+            await dbPut(STORE_META, { key: 'sync_config', data: syncConfig });
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+            showToast(`Sinkronisasi Cloud (${syncConfig.room}) otomatis aktif di perangkat ini!`);
+          }
+        } catch {}
+      }
+      updateSyncBannerUI();
+    }
+
+    function updateSyncBannerUI() {
+      const badge = document.getElementById('syncStatusBadge');
+      const desc = document.getElementById('syncStatusDesc');
+      const shareBtn = document.getElementById('btnShareSyncLink');
+      if (!badge || !desc) return;
+
+      const pendingCnt = savedReports.filter(r => r.syncStatus !== 'synced').length;
+      if (!syncConfig.enabled || !syncConfig.url) {
+        badge.textContent = 'Lokal Saja';
+        badge.className = 'badge badge-neutral';
+        desc.innerHTML = 'Riwayat saat ini hanya tersimpan di perangkat ini. Klik <strong>Atur Sinkronisasi Cloud</strong> agar laporan otomatis sinkron antar HP &amp; Laptop.';
+        if (shareBtn) shareBtn.style.display = 'none';
+        return;
+      }
+
+      if (shareBtn) shareBtn.style.display = 'inline-flex';
+      const provName = syncConfig.provider === 'gas' ? 'Google Drive/Script' : 'Firebase Cloud';
+      if (isSyncRunning) {
+        badge.textContent = 'Menyinkronkan...';
+        badge.className = 'badge badge-info';
+      } else if (!navigator.onLine) {
+        badge.textContent = `Offline (${pendingCnt} antrean)`;
+        badge.className = 'badge badge-warn';
+        desc.innerHTML = `Mode Offline Ã¢â‚¬â€ <strong>${pendingCnt} laporan</strong> menunggu sinyal untuk dikirim ke ruang <strong>${escapeHtml(syncConfig.room)}</strong> (${provName}).`;
+      } else if (pendingCnt > 0) {
+        badge.textContent = `${pendingCnt} Belum Terkirim`;
+        badge.className = 'badge badge-warn';
+        desc.innerHTML = `Terhubung ke <strong>${provName}</strong> (Ruang: <strong>${escapeHtml(syncConfig.room)}</strong>). Tekan <strong>Sinkronkan Sekarang</strong> untuk mengirim &amp; menarik riwayat perangkat lain.`;
+      } else {
+        badge.textContent = 'Tersinkronisasi';
+        badge.className = 'badge badge-pass';
+        desc.innerHTML = `Terhubung ke <strong>${provName}</strong> (Ruang: <strong>${escapeHtml(syncConfig.room)}</strong>)${syncConfig.lastSyncAt ? ' &bull; Sinkron terakhir: ' + escapeHtml(syncConfig.lastSyncAt) : ''}.`;
+      }
+    }
+
+    function openSyncModal() {
+      document.getElementById('syncProvider').value = syncConfig.provider || 'firebase';
+      document.getElementById('syncUrlInput').value = syncConfig.url || '';
+      document.getElementById('syncRoomInput').value = syncConfig.room || 'tim-mapping-1';
+      document.getElementById('syncSecretInput').value = syncConfig.secret || '';
+      document.getElementById('syncTestMsg').textContent = '';
+      updateSyncFormUI();
+      document.getElementById('syncModal').classList.add('open');
+    }
+
+    function closeSyncModal() {
+      document.getElementById('syncModal').classList.remove('open');
+    }
+
+    function updateSyncFormUI() {
+      const prov = document.getElementById('syncProvider').value;
+      const lbl = document.getElementById('syncUrlLabel');
+      const inp = document.getElementById('syncUrlInput');
+      if (prov === 'gas') {
+        lbl.innerHTML = 'URL Web App Google Apps Script <span class="req">*</span>';
+        inp.placeholder = 'https://script.google.com/macros/s/AKfycb.../exec';
+      } else {
+        lbl.innerHTML = 'URL Firebase Realtime Database <span class="req">*</span>';
+        inp.placeholder = 'https://nama-proyek-default-rtdb.asia-southeast1.firebasedatabase.app';
+      }
+    }
+
+    function cleanRoomKey(room) {
+      return String(room || 'default').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '_');
+    }
+
+    function buildFirebaseEndpoint(cfg, reportId) {
+      const base = cfg.url.trim().replace(/\/+$/, '');
+      const room = cleanRoomKey(cfg.room);
+      const path = reportId
+        ? `${base}/drone_mapping/${room}/reports/${encodeURIComponent(reportId)}.json`
+        : `${base}/drone_mapping/${room}/reports.json`;
+      return cfg.secret ? `${path}?auth=${encodeURIComponent(cfg.secret.trim())}` : path;
+    }
+
+    function normalizeGasUrl(raw) {
+      let u = String(raw || '').trim();
+      // Hapus segmen multi-akun /u/0/, /u/1/, dst. yang sering membuat CORS Apps Script gagal
+      u = u.replace(/\/macros\/u\/\d+\/s\//i, '/macros/s/');
+      return u;
+    }
+
+    async function pushSingleReportToCloud(rep) {
+      if (!syncConfig.enabled || !syncConfig.url || !navigator.onLine) return false;
+      try {
+        const copy = JSON.parse(JSON.stringify(rep));
+        copy.syncStatus = 'synced';
+        if (syncConfig.provider === 'firebase') {
+          const res = await fetch(buildFirebaseEndpoint(syncConfig, copy.id), {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(copy)
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+        } else {
+          const gasUrl = normalizeGasUrl(syncConfig.url);
+          const res = await fetch(gasUrl, {
+            method: 'POST',
+            redirect: 'follow',
+            credentials: 'omit',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'upsert',
+              room: cleanRoomKey(syncConfig.room),
+              secret: syncConfig.secret || '',
+              report: copy
+            })
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const txt = await res.text();
+          let json = {};
+          try { json = JSON.parse(txt); } catch { throw new Error('Respon Apps Script bukan JSON (cek Who has access = Anyone)'); }
+          if (json && json.error) throw new Error(json.error);
+        }
+        rep.syncStatus = 'synced';
+        await dbPut(STORE_REPORTS, copy);
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    async function pullAllReportsFromCloud() {
+      if (!syncConfig.enabled || !syncConfig.url || !navigator.onLine) return null;
+      if (syncConfig.provider === 'firebase') {
+        const res = await fetch(buildFirebaseEndpoint(syncConfig, null), { method: 'GET' });
+        if (!res.ok) throw new Error('Firebase HTTP ' + res.status + ' (cek URL & Rules database)');
+        const data = await res.json();
+        if (!data) return [];
+        return Object.values(data).filter(r => r && r.id && r.info);
+      } else {
+        const gasUrl = normalizeGasUrl(syncConfig.url);
+        if (/\/dev(\?|$)/i.test(gasUrl)) {
+          throw new Error('URL berakhiran /dev tidak bisa diakses browser. Gunakan URL Web App berakhiran /exec.');
+        }
+        const sep = gasUrl.includes('?') ? '&' : '?';
+        const url = `${gasUrl}${sep}action=list&room=${encodeURIComponent(cleanRoomKey(syncConfig.room))}&secret=${encodeURIComponent(syncConfig.secret || '')}`;
+        const res = await fetch(url, { method: 'GET', redirect: 'follow', credentials: 'omit' });
+        if (!res.ok) throw new Error('Apps Script HTTP ' + res.status);
+        const txt = await res.text();
+        let json = null;
+        try {
+          json = JSON.parse(txt);
+        } catch {
+          throw new Error('Respon bukan JSON (pastikan Who has access = Anyone / Siapa saja & sudah Deploy New Version)');
+        }
+        if (json && json.error) throw new Error(json.error);
+        return Array.isArray(json.reports) ? json.reports : [];
+      }
+    }
+
+    async function deleteReportFromCloud(reportId) {
+      if (!syncConfig.enabled || !syncConfig.url || !navigator.onLine) return;
+      try {
+        if (syncConfig.provider === 'firebase') {
+          await fetch(buildFirebaseEndpoint(syncConfig, reportId), { method: 'DELETE' });
+        } else {
+          await fetch(normalizeGasUrl(syncConfig.url), {
+            method: 'POST',
+            redirect: 'follow',
+            credentials: 'omit',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'delete',
+              room: cleanRoomKey(syncConfig.room),
+              secret: syncConfig.secret || '',
+              id: reportId
+            })
+          });
+        }
+      } catch {}
+    }
+
+    async function syncNow(silent) {
+      if (!syncConfig.enabled || !syncConfig.url) {
+        if (!silent) openSyncModal();
+        return;
+      }
+      if (!navigator.onLine) {
+        if (!silent) showToast('Tidak ada koneksi internet. Laporan akan otomatis sinkron saat online.');
+        updateSyncBannerUI();
+        return;
+      }
+      if (isSyncRunning) return;
+      isSyncRunning = true;
+      updateSyncBannerUI();
+
+      try {
+        const localAll = await dbGetAllReports();
+        const remoteList = await pullAllReportsFromCloud();
+        const remoteMap = new Map();
+        (remoteList || []).forEach(r => remoteMap.set(r.id, r));
+        const localMap = new Map();
+        localAll.forEach(r => localMap.set(r.id, r));
+
+        let pushed = 0, pulled = 0;
+
+        // 1. Push local reports that are newer or missing on cloud
+        for (const loc of localAll) {
+          const rem = remoteMap.get(loc.id);
+          const locTime = loc.updatedAt || '';
+          const remTime = rem?.updatedAt || '';
+          if (!rem || locTime > remTime || loc.syncStatus !== 'synced') {
+            const ok = await pushSingleReportToCloud(loc);
+            if (ok) pushed++;
+          }
+        }
+
+        // 2. Pull remote reports that are newer or missing locally
+        for (const rem of (remoteList || [])) {
+          const loc = localMap.get(rem.id);
+          const locTime = loc?.updatedAt || '';
+          const remTime = rem.updatedAt || '';
+          if (!loc || remTime > locTime) {
+            rem.syncStatus = 'synced';
+            await dbPut(STORE_REPORTS, rem);
+            pulled++;
+          }
+        }
+
+        syncConfig.lastSyncAt = formatTimeNow();
+        await dbPut(STORE_META, { key: 'sync_config', data: syncConfig });
+        await loadHistory();
+        if (!silent || pushed > 0 || pulled > 0) {
+          showToast(`Sinkronisasi berhasil! (${pushed} dikirim, ${pulled} diterima)`);
+        }
+      } catch (err) {
+        if (!silent) {
+          showToast('Sinkronisasi gagal: ' + (err.message || 'Periksa URL Cloud Sync'));
+        }
+      } finally {
+        isSyncRunning = false;
+        updateSyncBannerUI();
+      }
+    }
+
+    async function saveAndTestSyncConfig() {
+      const provider = document.getElementById('syncProvider').value;
+      let url = document.getElementById('syncUrlInput').value.trim();
+      const room = document.getElementById('syncRoomInput').value.trim() || 'tim-mapping-1';
+      const secret = document.getElementById('syncSecretInput').value.trim();
+      const msgEl = document.getElementById('syncTestMsg');
+
+      if (!url || !url.startsWith('https://')) {
+        msgEl.style.color = 'var(--fail)';
+        msgEl.textContent = 'URL harus diawali https://';
+        return;
+      }
+      if (provider === 'gas') {
+        url = normalizeGasUrl(url);
+        document.getElementById('syncUrlInput').value = url;
+      }
+      msgEl.style.color = 'var(--primary)';
+      msgEl.textContent = 'Menguji koneksi ke server Cloud...';
+
+      const prevCfg = Object.assign({}, syncConfig);
+      syncConfig = { enabled: true, provider, url, room: cleanRoomKey(room), secret, lastSyncAt: '' };
+
+      try {
+        await pullAllReportsFromCloud();
+        await dbPut(STORE_META, { key: 'sync_config', data: syncConfig });
+        msgEl.style.color = 'var(--pass)';
+        msgEl.textContent = 'Koneksi berhasil! Menyinkronkan riwayat...';
+        closeSyncModal();
+        await syncNow(false);
+      } catch (err) {
+        syncConfig = prevCfg;
+        msgEl.style.color = 'var(--fail)';
+        const errMsg = err.message || 'Periksa URL & izin akses database.';
+        if (provider === 'gas') {
+          const testUrl = `${url}${url.includes('?') ? '&' : '?'}action=list&room=${encodeURIComponent(cleanRoomKey(room))}&secret=${encodeURIComponent(secret)}`;
+          msgEl.innerHTML = `
+            <div class="gps-help-box err" style="margin-top:6px;">
+              <strong>Gagal terhubung: ${escapeHtml(errMsg)}</strong>
+              <ol style="margin:5px 0 6px 0;">
+                <li>Di Apps Script, pastikan <strong>Who has access / Yang memiliki akses</strong> disetel ke <strong>Anyone (Siapa saja)</strong> â€” bukan <em>Only myself</em> atau <em>Anyone with Google account</em>.</li>
+                <li>Pastikan URL berakhiran <code>/exec</code> (bukan <code>/dev</code>) dan tidak terpotong saat menyalin.</li>
+                <li>Jika baru mengubah kode, klik <strong>Deploy &rarr; Manage deployments &rarr; ikon Pensil &rarr; Version: New version &rarr; Deploy</strong>.</li>
+              </ol>
+              <a href="${escapeHtml(testUrl)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="text-decoration:none; border-color:var(--fail); color:var(--fail);">Cek URL Web App di Tab Baru</a>
+            </div>`;
+        } else {
+          msgEl.textContent = 'Gagal terhubung: ' + errMsg;
+        }
+      }
+    }
+
+    async function disableCloudSync() {
+      if (!confirm('Matikan Sinkronisasi Cloud? Laporan lokal di perangkat ini tidak akan dihapus.')) return;
+      syncConfig.enabled = false;
+      await dbPut(STORE_META, { key: 'sync_config', data: syncConfig });
+      closeSyncModal();
+      updateSyncBannerUI();
+      renderHistory();
+      showToast('Sinkronisasi Cloud dimatikan (mode lokal).');
+    }
+
+    function buildSyncShareLink(cfg) {
+      const payload = btoa(JSON.stringify({
+        provider: cfg.provider,
+        url: cfg.url,
+        room: cfg.room,
+        secret: cfg.secret || ''
+      }));
+      const base = window.location.href.split('#')[0];
+      return `${base}#sync=${encodeURIComponent(payload)}`;
+    }
+
+    function copySyncShareLink() {
+      if (!syncConfig.enabled || !syncConfig.url) {
+        openSyncModal();
+        return;
+      }
+      copyText(buildSyncShareLink(syncConfig));
+      showToast('Link sinkronisasi disalin! Buka link ini di HP / Laptop lain agar otomatis terhubung.');
+    }
+
+    function copySyncShareLinkFromModal() {
+      const url = document.getElementById('syncUrlInput').value.trim();
+      const room = document.getElementById('syncRoomInput').value.trim() || 'tim-mapping-1';
+      if (!url || !url.startsWith('https://')) {
+        showToast('Isi URL Cloud Sync terlebih dahulu.');
+        return;
+      }
+      const tmp = {
+        provider: document.getElementById('syncProvider').value,
+        url,
+        room: cleanRoomKey(room),
+        secret: document.getElementById('syncSecretInput').value.trim()
+      };
+      copyText(buildSyncShareLink(tmp));
+      showToast('Link sinkronisasi disalin! Kirim ke WhatsApp HP lain lalu buka link-nya.');
+    }
+
+    /* ============================================================
+       PRINT / PDF REPORT GENERATOR & SHARING / BACKUP
+       ============================================================ */
+    function printCurrentReport() {
+      syncInputsToState();
+      buildPrintHtml(state);
+      window.print();
+    }
+
+    function printSavedReport(id) {
+      const rep = savedReports.find(r => r.id === id);
+      if (!rep) return;
+      buildPrintHtml(rep);
+      window.print();
+    }
+
+    function buildPrintHtml(rep) {
+      const ev = evaluateReportStatus(rep);
+      const badgeCls = ev.code === 'NO_GO' ? 'pr-fail' : ev.code === 'WARN' || ev.code === 'DRAFT' ? 'pr-pending' : 'pr-ok';
+      const stBadge = (s) => s === 'PASS' ? '<span class="pr-badge pr-ok">LULUS</span>'
+        : s === 'FAIL' ? '<span class="pr-badge pr-fail">GAGAL</span>'
+        : s === 'NA' ? '<span class="pr-badge pr-na">N/A</span>'
+        : '<span class="pr-badge pr-pending">BELUM</span>';
+
+      const preRows = PRE_ITEMS.map((item, i) => `
+        <tr>
+          <td style="text-align:center;">${i + 1}</td>
+          <td><strong>${escapeHtml(item.title)}</strong>${item.critical ? ' <span style="color:#B91C1C;font-size:9.5px;">[KRITIS]</span>' : ''}</td>
+          <td style="text-align:center;">${stBadge(rep.checks[item.id]?.status)}</td>
+          <td>${escapeHtml(rep.checks[item.id]?.note || '-')}</td>
+        </tr>`).join('');
+
+      const postRows = POST_ITEMS.map((item, i) => `
+        <tr>
+          <td style="text-align:center;">${i + 1}</td>
+          <td><strong>${escapeHtml(item.title)}</strong>${item.critical ? ' <span style="color:#B91C1C;font-size:9.5px;">[KRITIS]</span>' : ''}</td>
+          <td style="text-align:center;">${stBadge(rep.checks[item.id]?.status)}</td>
+          <td>${escapeHtml(rep.checks[item.id]?.note || '-')}</td>
+        </tr>`).join('');
+
+      const wpRows = [];
+      if (rep.info.lat && rep.info.lon) {
+        wpRows.push(`<tr>
+          <td><strong>Home Point (Take-Off)</strong></td><td>Home Point</td>
+          <td>${escapeHtml(rep.info.lat)}, ${escapeHtml(rep.info.lon)}</td>
+          <td>${latLonToUTM(parseFloat(rep.info.lat), parseFloat(rep.info.lon))}</td>
+          <td>${escapeHtml(rep.info.alt || '-')} m ${rep.info.gpsAccuracy ? '(Ã‚Â±' + rep.info.gpsAccuracy + 'm)' : ''}</td>
+        </tr>`);
+      }
+      (rep.waypoints || []).forEach(w => {
+        wpRows.push(`<tr>
+          <td>${escapeHtml(w.label)}</td><td>${escapeHtml(w.type)}</td>
+          <td>${escapeHtml(w.lat)}, ${escapeHtml(w.lon)}</td>
+          <td>${latLonToUTM(parseFloat(w.lat), parseFloat(w.lon))}</td>
+          <td>${escapeHtml(w.alt || '-')} m ${w.accuracy ? '(Ã‚Â±' + w.accuracy + 'm)' : ''}</td>
+        </tr>`);
+      });
+
+      const spatial = buildSpatialSvg(rep.info.lat, rep.info.lon, rep.waypoints);
+      const preFisikPhotos = rep.photos?.pre_fisik || [];
+      const preRemotePhotos = [
+        ...(rep.photos?.pre_bat_drone || []),
+        ...(rep.photos?.pre_telemetri || []),
+        ...(rep.photos?.pre_lintasan || [])
+      ];
+      const postFisikPhotos = rep.photos?.post_fisik || [];
+      const postRemotePhotos = rep.photos?.post_baterai || [];
+
+      const renderPhotosBlock = (title, arr) => {
+        if (!arr.length) return '';
+        return `
+          <div class="pr-sec">${title} (${arr.length} Foto)</div>
+          <div class="pr-photos">
+            ${arr.map(p => `
+              <div class="pr-photo-card">
+                <img src="${p.dataUrl}" alt="${escapeHtml(p.caption)}" />
+                <div class="pr-photo-cap"><strong>${escapeHtml(p.caption)}</strong><br/>${escapeHtml(p.timestamp)} &bull; ${escapeHtml(p.gps || '')}</div>
+              </div>`).join('')}
+          </div>`;
+      };
+
+      document.getElementById('printReport').innerHTML = `
+        <div class="pr-header">
+          <div>
+            <h1 class="pr-title">FORM CHECKLIST PRE-FLIGHT &amp; POST-FLIGHT MAPPING DRONE</h1>
+            <div class="pr-sub">Kode Laporan: <strong>${escapeHtml(rep.code)}</strong> &bull; Tanggal: <strong>${escapeHtml(rep.info.missionDate || '-')}</strong> &bull; Instansi/Proyek: ${escapeHtml(rep.info.projectClient || '-')}</div>
+          </div>
+          <span class="pr-badge ${badgeCls}" style="font-size:11px; padding:4px 10px;">${ev.label}</span>
+        </div>
+
+        <div class="pr-sec">1. Informasi Pilot, Misi, Perangkat &amp; Cuaca</div>
+        <table class="pr-table">
+          <tr><th>Nama Pilot (PIC)</th><td>${escapeHtml(rep.info.pilotName || '-')} ${rep.info.pilotCert ? '(' + escapeHtml(rep.info.pilotCert) + ')' : ''}</td><th>Observer / Co-Pilot</th><td>${escapeHtml(rep.info.observerName || '-')}</td></tr>
+          <tr><th>Nama Misi</th><td>${escapeHtml(rep.info.missionName || '-')}</td><th>Jenis Misi</th><td>${escapeHtml(rep.info.missionType || '-')}</td></tr>
+          <tr><th>Lokasi / Area</th><td>${escapeHtml(rep.info.locationName || '-')}</td><th>Parameter Mapping</th><td>AGL: ${escapeHtml(rep.info.planAltitude || '-')}m | GSD: ${escapeHtml(rep.info.planGsd || '-')}cm | Overlap: ${escapeHtml(rep.info.planOverlap || '-')} | Luas: ${escapeHtml(rep.info.planArea || '-')} Ha</td></tr>
+          <tr><th>Model / Tipe Drone</th><td>${escapeHtml(rep.info.droneModel || '-')}</td><th>Serial Number / ID</th><td>${escapeHtml(rep.info.droneSerial || '-')}</td></tr>
+          <tr><th>Sensor &amp; Mode Posisi</th><td>${escapeHtml(rep.info.payloadSensor || '-')} / ${escapeHtml(rep.info.rtkMode || '-')}</td><th>ID Baterai &amp; Daya</th><td>${escapeHtml(rep.info.batteryId || '-')} (Awal: ${escapeHtml(rep.info.batteryStart || '-')}% &rarr; Akhir: ${escapeHtml(rep.postMeta.batteryEnd || '-')}%)</td></tr>
+          <tr><th>Cuaca &amp; Angin</th><td>${escapeHtml(rep.info.weatherCondition || '-')} | Angin: ${escapeHtml(rep.info.windSpeed || '-')} m/s | Suhu: ${escapeHtml(rep.info.temperature || '-')}Ã‚Â°C</td><th>Medan &amp; Visibilitas</th><td>${escapeHtml(rep.info.terrainCondition || '-')} | ${escapeHtml(rep.info.visibility || '-')} | Obstacle: ${escapeHtml(rep.info.obstacles || '-')}</td></tr>
+        </table>
+
+        <div class="pr-sec">2. Titik Koordinat GPS Pemetaan</div>
+        ${wpRows.length ? `
+          <table class="pr-table pr-chk-table">
+            <thead><tr><th>Label</th><th>Tipe</th><th>Lat, Lon (WGS84)</th><th>UTM</th><th>Elevasi / Akurasi</th></tr></thead>
+            <tbody>${wpRows.join('')}</tbody>
+          </table>
+          ${spatial.svg ? `<div class="pr-map-box"><svg viewBox="0 0 500 200" style="width:100%; height:150px; display:block;">${spatial.svg}</svg></div>` : ''}
+        ` : '<p style="margin:4px 0;">Tidak ada koordinat GPS yang dicatat.</p>'}
+
+        <div class="pr-sec">3. Pre-Flight: Panjang Lintasan &amp; Pemeriksaan Sebelum Terbang</div>
+        <table class="pr-table">
+          <tr>
+            <th>Panjang Lintasan</th>
+            <td><strong>${escapeHtml(formatTrackLengthText(rep.trackPlan))}</strong></td>
+            <th>Jumlah Jalur / Kecepatan</th>
+            <td>${escapeHtml(rep.trackPlan?.trackLines || '-')} jalur &bull; ${escapeHtml(rep.trackPlan?.trackSpeed || '-')} m/s</td>
+          </tr>
+          <tr>
+            <th>Estimasi Waktu &amp; Baterai</th>
+            <td>${escapeHtml(rep.trackPlan?.trackEstDuration || '-')} menit &bull; ${escapeHtml(rep.trackPlan?.trackBatteries || '-')} baterai</td>
+            <th>Catatan Lintasan</th>
+            <td>${escapeHtml(rep.trackPlan?.trackNotes || '-')}</td>
+          </tr>
+        </table>
+        <table class="pr-table pr-chk-table">
+          <thead><tr><th style="width:32px;">No</th><th>Item Pemeriksaan</th><th style="width:76px;">Status</th><th>Catatan</th></tr></thead>
+          <tbody>${preRows}</tbody>
+        </table>
+
+        ${renderPhotosBlock('Dokumentasi Foto Pre-Flight Ã¢â‚¬â€ Fisik Drone', preFisikPhotos)}
+        ${renderPhotosBlock('Dokumentasi Foto Tampilan Remote Drone (Pre-Flight: Info Cell Baterai, Telemetri & Lintasan)', preRemotePhotos)}
+
+        <div class="pr-sec">4. Post-Flight: Pemeriksaan Setelah Terbang</div>
+        <table class="pr-table">
+          <tr><th>Waktu Take-Off / Landing</th><td>${escapeHtml(rep.postMeta.takeoffTime || '-')} &rarr; ${escapeHtml(rep.postMeta.landingTime || '-')} (Durasi: ${escapeHtml(rep.postMeta.flightDuration || '-')} menit)</td><th>Data Terambil</th><td>${escapeHtml(rep.postMeta.photosCaptured || '-')} foto | ${escapeHtml(rep.postMeta.missionResult || '-')}</td></tr>
+          <tr><th>Baterai Drone Akhir</th><td><strong>${escapeHtml(rep.postMeta.batteryEnd || '-')}%</strong> (RC Akhir: ${escapeHtml(rep.postMeta.rcBatteryEnd || '-')}%)</td><th>Status Insiden</th><td><strong>${escapeHtml(rep.postMeta.incidentStatus || '-')}</strong></td></tr>
+          <tr><th>Catatan Insiden / Anomali</th><td colspan="3">${escapeHtml(rep.postMeta.incidentNotes || 'Nihil')}</td></tr>
+        </table>
+        <table class="pr-table pr-chk-table">
+          <thead><tr><th style="width:32px;">No</th><th>Item Pemeriksaan</th><th style="width:76px;">Status</th><th>Catatan</th></tr></thead>
+          <tbody>${postRows}</tbody>
+        </table>
+
+        ${renderPhotosBlock('Dokumentasi Foto Post-Flight Ã¢â‚¬â€ Kondisi Fisik Drone', postFisikPhotos)}
+        ${renderPhotosBlock('Dokumentasi Foto Tampilan Remote Drone (Post-Flight: Sisa & Cell Baterai Akhir)', postRemotePhotos)}
+
+        <div class="pr-sigs">
+          <div class="pr-sig-box">
+            <div style="font-weight:700;">Pilot In Command (PIC)</div>
+            ${rep.signatures?.pilot ? `<img src="${rep.signatures.pilot}" alt="TTD Pilot" />` : '<div style="height:68px;"></div>'}
+            <div style="border-top:1px solid #94A3B8; padding-top:4px; font-weight:700;">${escapeHtml(rep.info.pilotName || '................................')}</div>
+          </div>
+          <div class="pr-sig-box">
+            <div style="font-weight:700;">Observer / Pengawas Lapangan</div>
+            ${rep.signatures?.observer ? `<img src="${rep.signatures.observer}" alt="TTD Observer" />` : '<div style="height:68px;"></div>'}
+            <div style="border-top:1px solid #94A3B8; padding-top:4px; font-weight:700;">${escapeHtml(rep.info.observerName || '................................')}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function shareSummaryText() {
+      syncInputsToState();
+      const ev = evaluateReportStatus(state);
+      const lines = [
+        `*LAPORAN PRE/POST-FLIGHT MAPPING DRONE*`,
+        `Kode: ${state.code}`,
+        `Status: ${ev.label}`,
+        `Tanggal: ${state.info.missionDate || '-'}`,
+        `Pilot: ${state.info.pilotName || '-'} ${state.info.observerName ? '(Obs: ' + state.info.observerName + ')' : ''}`,
+        `Misi: ${state.info.missionName || '-'} (${state.info.missionType})`,
+        `Lokasi: ${state.info.locationName || '-'}`,
+        `GPS Home: ${state.info.lat && state.info.lon ? `${state.info.lat}, ${state.info.lon} (Alt ${state.info.alt || '-'}m)` : '-'}`,
+        `Drone: ${state.info.droneModel || '-'} (SN: ${state.info.droneSerial || '-'})`,
+        `Panjang Lintasan: ${formatTrackLengthText(state.trackPlan)}${state.trackPlan?.trackLines ? ' (' + state.trackPlan.trackLines + ' jalur)' : ''}`,
+        `Baterai (${state.info.batteryId || '-'}): ${state.info.batteryStart || '-'}% -> ${state.postMeta.batteryEnd || '-'}%`,
+        `Cuaca: ${state.info.weatherCondition} | Medan: ${state.info.terrainCondition} | Angin: ${state.info.windSpeed || '-'} m/s`,
+        `Durasi: ${state.postMeta.flightDuration || '-'} mnt | Foto Misi: ${state.postMeta.photosCaptured || '-'}`,
+        `Insiden: ${state.postMeta.incidentStatus}${state.postMeta.incidentNotes ? ' - ' + state.postMeta.incidentNotes : ''}`
+      ];
+      const text = lines.join('\n');
+      if (navigator.share) {
+        navigator.share({ title: `Laporan ${state.code}`, text }).catch(() => copyText(text));
+      } else {
+        copyText(text);
+      }
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Ringkasan laporan disalin! Siap ditempel ke WhatsApp.'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Ringkasan laporan disalin!');
+      }
+    }
+
+    async function exportAllJSON() {
+      const all = await dbGetAllReports();
+      const payload = { exportedAt: new Date().toISOString(), version: 1, reports: all };
+      downloadFile(JSON.stringify(payload, null, 2), `Backup_DroneMapping_${new Date().toISOString().slice(0,10)}.json`, 'application/json');
+      showToast(`Backup ${all.length} laporan berhasil diunduh.`);
+    }
+
+    function importJSON(e) {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          const list = Array.isArray(parsed) ? parsed : (parsed.reports || []);
+          let count = 0;
+          for (const rep of list) {
+            if (rep && rep.id && rep.info) {
+              await dbPut(STORE_REPORTS, rep);
+              count++;
+            }
+          }
+          await loadHistory();
+          showToast(`Berhasil mengimpor ${count} laporan.`);
+        } catch {
+          showToast('File JSON tidak valid.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    /* ============================================================
+       UTILITIES
+       ============================================================ */
+    function downloadFile(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function formatTimeNow() {
+      const d = new Date();
+      return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeXml(str) {
+      return escapeHtml(str);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    /* ============================================================
+       INITIALIZATION
+       ============================================================ */
+    async function initApp() {
+      initSignaturePad('pilot', 'sigPilot');
+      initSignaturePad('observer', 'sigObserver');
+
+      const draft = await dbGet(STORE_META, 'active_draft');
+      if (draft && draft.data && draft.data.info) {
+        state = Object.assign(createBlankState(), draft.data);
+        state.info = Object.assign(createBlankState().info, draft.data.info || {});
+        state.trackPlan = Object.assign(createBlankState().trackPlan, draft.data.trackPlan || {});
+        state.postMeta = Object.assign(createBlankState().postMeta, draft.data.postMeta || {});
+        state.photos = Object.assign({
+          pre_fisik: [],
+          pre_bat_drone: [],
+          pre_telemetri: [],
+          pre_lintasan: [],
+          post_fisik: [],
+          post_baterai: []
+        }, draft.data.photos || {});
+        state.signatures = Object.assign({ pilot: '', observer: '' }, draft.data.signatures || {});
+      }
+
+      await loadSyncConfig();
+      populateInputsFromState();
+      await loadHistory();
+
+      // Sinkronisasi otomatis saat kembali online atau saat aplikasi dibuka dengan sinyal
+      window.addEventListener('online', () => {
+        updateSyncBannerUI();
+        if (syncConfig.enabled) syncNow(true);
+      });
+      window.addEventListener('offline', () => updateSyncBannerUI());
+      if (syncConfig.enabled && navigator.onLine) {
+        syncNow(true);
+      }
+
+      // Munculkan pop-up izin lokasi otomatis saat pertama dibuka jika koordinat belum terisi
+      if (!state.info.lat || !state.info.lon) {
+        const perm = await checkGeoPermissionState();
+        if (perm !== 'granted') {
+          setTimeout(() => {
+            if (!state.info.lat && !state.info.lon) {
+              openGpsPermissionModal('primary');
+            }
+          }, 450);
+        }
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+        // Android Native Bridge Hooks (PDF Print, Download ke folder Download, Share WhatsApp)
+    if (window.AndroidBridge) {
+      window.print = function() {
+        try {
+          const job = (state && state.code ? state.code : 'FORM_CHECKLIS_MAPING');
+          window.AndroidBridge.printPage(job);
+        } catch (e) {}
+      };
+      const _origDownloadFile = downloadFile;
+      downloadFile = function(content, filename, mime) {
+        if (window.AndroidBridge && window.AndroidBridge.saveFile) {
+          window.AndroidBridge.saveFile(String(filename || 'export.txt'), String(mime || 'text/plain'), String(content || ''));
+        } else {
+          _origDownloadFile(content, filename, mime);
+        }
+      };
+      const _origShareSummaryText = shareSummaryText;
+      shareSummaryText = function() {
+        if (window.AndroidBridge && window.AndroidBridge.shareText) {
+          syncInputsToState();
+          const ev = evaluateReportStatus(state);
+          const lines = [
+            '*LAPORAN FORM CHECKLIS MAPING*',
+            'Kode: ' + state.code,
+            'Status: ' + ev.label,
+            'Tanggal: ' + (state.info.missionDate || '-'),
+            'Pilot: ' + (state.info.pilotName || '-') + (state.info.observerName ? ' (Obs: ' + state.info.observerName + ')' : ''),
+            'Misi: ' + (state.info.missionName || '-') + ' (' + state.info.missionType + ')',
+            'Lokasi: ' + (state.info.locationName || '-'),
+            'GPS Home: ' + (state.info.lat && state.info.lon ? (state.info.lat + ', ' + state.info.lon + ' (Alt ' + (state.info.alt || '-') + 'm)') : '-'),
+            'Drone: ' + (state.info.droneModel || '-') + ' (SN: ' + (state.info.droneSerial || '-') + ')',
+            'Panjang Lintasan: ' + formatTrackLengthText(state.trackPlan) + (state.trackPlan && state.trackPlan.trackLines ? ' (' + state.trackPlan.trackLines + ' jalur)' : ''),
+            'Baterai (' + (state.info.batteryId || '-') + '): ' + (state.info.batteryStart || '-') + '% -> ' + (state.postMeta.batteryEnd || '-') + '%',
+            'Cuaca: ' + state.info.weatherCondition + ' | Medan: ' + state.info.terrainCondition + ' | Angin: ' + (state.info.windSpeed || '-') + ' m/s',
+            'Durasi: ' + (state.postMeta.flightDuration || '-') + ' mnt | Foto Misi: ' + (state.postMeta.photosCaptured || '-'),
+            'Insiden: ' + state.postMeta.incidentStatus + (state.postMeta.incidentNotes ? ' - ' + state.postMeta.incidentNotes : '')
+          ];
+          window.AndroidBridge.shareText('Laporan ' + state.code, lines.join('\n'));
+        } else {
+          _origShareSummaryText();
+        }
+      };
+    }
+  </script>
+</body>
+</html>
+
+
